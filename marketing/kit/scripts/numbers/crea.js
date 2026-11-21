@@ -52,6 +52,8 @@ function run(argv) {
       { titolo: 'Formato', chiave: 'formatoBreve', larghezza: 175 },
       { titolo: 'Dove', chiave: 'doveBreve', larghezza: 130 },
       { titolo: 'Evidenza', chiave: 'evidenzaBreve', larghezza: 100 },
+      { titolo: 'Linea', chiave: 'linea', larghezza: 90 },
+      { titolo: 'Stato', chiave: 'stato', larghezza: 150, tenue: true },
       { titolo: 'Attenzione', chiave: 'notaBreve', larghezza: 100, tenue: true },
       { titolo: 'Link al post', chiave: null, larghezza: 150 },
       { titolo: 'Note', chiave: null, larghezza: 170 },

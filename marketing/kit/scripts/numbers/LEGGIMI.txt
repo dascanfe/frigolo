@@ -2,3 +2,5 @@ Piano editoriale in Numbers (pacchetto-instagram/Piano editoriale Frigolo.number
   node marketing/kit/scripts/numbers/esporta.mjs "$PWD" "<pacchetto-instagram>" /tmp/dati.json
   osascript -l JavaScript marketing/kit/scripts/numbers/crea.js /tmp/dati.json "<pacchetto-instagram>/Piano editoriale Frigolo.numbers"
 Attenzione: rigenerarlo cancella le spunte e i link inseriti a mano.
+Dati: marketing/kit/scripts/dati/piano-inverno.mjs (righe del calendario e raccolte in evidenza). Per aggiungere o spostare un contenuto si modifica quel file, non instagram-dati.mjs (che pilota anche le immagini). Le didascalie si leggono dalle cartelle in 1-da-pubblicare e 2-pubblicati.
+Colonne Linea e Stato: da piano. Una riga con stato "pubblicato" esce spuntata.
