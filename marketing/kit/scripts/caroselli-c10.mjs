@@ -5,7 +5,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
-import { esc, fmt, tile, ico, piede, mascotte, pubblica } from './caroselli-lib.mjs'
+import { esc, fmt, tessera, grigliaTessere, piede, mascotte, pubblica } from './caroselli-lib.mjs'
 
 // Codice dell'app aggiornato (2.5.1): piatti e illustrazioni
 const APP = process.env.FRIGOLO_APP ||
@@ -38,8 +38,11 @@ const CSS = `
 .foto img { display:block; width:100%; height:100%; object-fit:cover }
 .badge { position:absolute; background:var(--brick); color:#fff; font-weight:900; font-size:32px; letter-spacing:.02em; padding:16px 34px; border-radius:999px; box-shadow:0 8px 0 rgba(58,44,33,.12); white-space:nowrap }
 .col { position:absolute; left:80px; right:80px; display:flex; flex-direction:column; gap:14px }
-.col > h1 { position:static; font-size:78px }
-.col > p.t { position:static; font-size:38px; line-height:1.25 }
+.col > h1 { position:static; font-size:66px }
+.col > p.t { position:static; font-size:36px; line-height:1.25 }
+.cerchioPassi { position:absolute; width:210px; height:210px; border-radius:50%; background:var(--brick); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-weight:900; box-shadow:0 10px 0 rgba(58,44,33,.12); transform:rotate(-8deg) }
+.cerchioPassi b { font-family:var(--font-display); font-size:46px; line-height:1 }
+.cerchioPassi span { font-size:26px; line-height:1.15; margin-top:6px }
 .pannello { background:#fffaf2; color:var(--ink); border-radius:34px; padding:34px 40px; box-shadow:0 14px 34px rgba(58,44,33,.14) }
 .pannello .ch { display:flex; align-items:center; gap:14px; font-weight:900; font-size:32px; color:var(--brick) }
 .pannello .ch svg { width:38px; height:38px }
@@ -74,26 +77,28 @@ const out = []
 // 2-6 un piatto per slide
 for (let i = 0; i < 5; i++) {
   const p = nov.piatti[i]
-  const src = await illu(p.nome, 900, 620)
+  const src = await illu(p.nome, 600, 450)
+  const n = p.ingredienti.length
+  const colonne = n <= 5 ? n : Math.ceil(n / 2)
   out.push({ nome: 'piatto-' + (i + 1), sfondo: SFONDI[i], extraCss: CSS, body:
     `<div class="etichetta" style="top:92px">Piatto ${i + 1} di 5</div><div class="num">${i + 1}</div>` +
-    `<div class="foto" style="left:90px;top:150px;width:900px;height:620px;transform:rotate(${ROT[i]}deg)"><img src="${src}" alt="${esc(p.nome)}"></div>` +
-    `<div class="badge" style="right:90px;top:742px;transform:rotate(-3deg)">${p.procedimento.length} passi · per 2 persone</div>` +
-    `<div class="col" style="top:822px"><h1>${fmt(TITOLI[i])}</h1><p class="t">${esc(p.idea)}</p>` +
-    `<div style="margin-top:10px">${p.ingredienti.map((n) => `<span class="chipP"><span class="ic">${ico(n)}</span>${esc(n)}</span>`).join('')}</div></div>` +
+    `<div class="foto" style="left:80px;top:150px;width:600px;height:450px;transform:rotate(${ROT[i]}deg)"><img src="${src}" alt="${esc(p.nome)}"></div>` +
+    `<div class="cerchioPassi" style="left:760px;top:280px"><b>${p.procedimento.length} passi</b><span>per 2 persone</span></div>` +
+    `<div class="col" style="top:640px"><h1>${fmt(TITOLI[i])}</h1><p class="t">${esc(p.idea)}</p>` +
+    grigliaTessere(p.ingredienti, { S: 170, gap: 16, colonne, extra: 'margin-top:12px;justify-content:start' }) + `</div>` +
     piede(i + 2, tot) })
 }
 
 // 7 come funziona
 {
   const piatto = nov.piatti[1]
-  const mini = piatto.ingredienti.slice(0, 3).map((n) => tile(n).replace('class="tile ', 'style="flex:1;height:200px" class="tile '))
+  const mini = piatto.ingredienti.slice(0, 3).map((n) => tessera(n, { S: 200 }))
   out.push({ nome: 'come-funziona', sfondo: 'inchiostro', extraCss: CSS, body:
     `<div class="etichetta" style="top:92px">Come funziona</div>` +
     `<div class="col" style="top:160px;gap:40px"><h1 style="font-size:92px">${fmt('Cinque piatti|ogni *mese*')}</h1>` +
     `<div class="punto"><div class="n" style="background:var(--peach);color:var(--ink)">1</div><p>Ogni piatto ha la sua illustrazione<span>e il procedimento in "Come si fa", in 4 passi, con le dosi per 2 persone.</span></p></div>` +
     `<div class="punto"><div class="n" style="background:var(--peach);color:var(--ink)">2</div><p>Tocca un ingrediente per metterlo in lista<span>Toccalo ancora per toglierlo.</span></p></div>` +
-    `<div style="display:flex;gap:22px;margin:0 0 0 102px">${mini.join('')}</div>` +
+    `<div style="display:flex;gap:20px;margin:0 0 0 102px">${mini.join('')}</div>` +
     `<div class="punto"><div class="n" style="background:var(--peach);color:var(--ink)">3</div><p>Il primo del mese cambiano da soli<span>Non devi fare niente: li trovi in "Ispirazioni".</span></p></div></div>` +
     mascotte('contenta', 'width:210px;left:800px;top:1050px') +
     piede(7, tot) })

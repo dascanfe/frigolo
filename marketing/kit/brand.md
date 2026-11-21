@@ -166,3 +166,19 @@ dentro lo script: nome, file di uscita e parametri.
 | `marketing/og/`                   | Immagini Open Graph (copie di quelle in `public/`)           |
 | `marketing/video/piano.md`        | Storyboard del video di lancio                               |
 | `marketing/screenshot-lista.md`   | Screenshot da fare e dati d'esempio                          |
+
+## Regola permanente: prodotti, articoli e ingredienti nelle grafiche
+
+Ogni prodotto, articolo o ingrediente disegnato in un'immagine deve essere identico alla griglia prodotti dell'app
+(`src/components/ProductTile.tsx` e `.tile` in `src/styles/global.css`): tessera QUADRATA, stesso font, stessa icona,
+stesse proporzioni. Niente pillole orizzontali con icona piccola, niente righe al posto delle tessere.
+
+Misure dell'app (tessera idle di circa 111 px) in percentuale del lato S, da scalare sul formato 1080:
+- lato S, `aspect-ratio: 1`, raggio 18% di S, bordo sabbia 1,35% di S, sfondo crema, nessuna ombra
+- padding 7,2% di S, spazio tra icona e nome 5,4% di S
+- icona Lucide del catalogo al 25,2% di S, tratto 1,75, colore ink-soft
+- nome Lato 700 al 12,6% di S, centrato, interlinea 1,15, al massimo 2 righe
+
+Si usa `tessera(nome, { S })` o `grigliaTessere(nomi, { S, gap, colonne })` di `scripts/caroselli-lib.mjs`
+(nomi esatti del catalogo). `tile()` è la vecchia tessera, non fedele alle proporzioni dell'app: resta solo per i
+caroselli già fatti (C5 e simili), non va usata nei nuovi. `caroselli-mese.mjs` ha la sua versione fedele (`.tile` ridefinita).

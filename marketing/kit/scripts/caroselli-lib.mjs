@@ -43,12 +43,32 @@ export function ico(nome, icona) {
 export function tile(nome, { icona, cls = '' } = {}) {
   return `<div class="tile ${cls}"><span class="ic">${ico(nome, icona)}</span><span class="nm">${esc(nome)}</span></div>`
 }
+/**
+ * Tessera IDENTICA a quella della griglia prodotti dell'app (ProductTile idle, tema Autunno):
+ * quadrata, lato S (px), raggio 18% del lato, bordo sabbia 1,35%, padding 7,2%, gap 5,4%,
+ * icona 25,2% del lato (tratto 1,75, colore ink-soft), nome Lato 700 al 12,6% del lato, 2 righe al massimo.
+ * Le misure sono quelle dell'app (tessera 111 px, icona 28, nome 14, bordo 1,5) scalate sul lato scelto.
+ * REGOLA: ogni prodotto/ingrediente in una grafica usa questa tessera (o la griglia che la contiene), mai pillole.
+ */
+export function tessera(nome, { S = 200, icona, extra = '' } = {}) {
+  return `<div class="tessera" style="--S:${S}px;${extra}"><span class="ic">${ico(nome, icona)}</span><span class="nm">${esc(nome)}</span></div>`
+}
+/** Griglia di tessere (come ProductGrid): colonne fisse, centrata */
+export function grigliaTessere(nomi, { S = 200, gap = 16, colonne, extra = '' } = {}) {
+  const c = colonne || nomi.length
+  return `<div class="grigliaT" style="grid-template-columns:repeat(${c},${S}px);gap:${gap}px;${extra}">${nomi.map((n) => tessera(n, { S })).join('')}</div>`
+}
+
 /** Riga di lista: icona, nome, cerchietto da spuntare */
 export function riga(nome, { icona, fatto = false, extra = '' } = {}) {
   return `<div class="riga ${fatto ? 'fatto' : ''}"><span class="ic">${ico(nome, icona)}</span><span class="nm">${esc(nome)}</span>${extra}<span class="spunta"></span></div>`
 }
 
 export const CSS = `
+.tessera { width:var(--S); height:var(--S); aspect-ratio:1; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(var(--S)*.072); gap:calc(var(--S)*.054); border:calc(var(--S)*.0135) solid var(--sand); border-radius:calc(var(--S)*.18); background:var(--cream); color:var(--ink); text-align:center }
+.tessera .ic svg { width:calc(var(--S)*.252); height:calc(var(--S)*.252); stroke-width:1.75; color:var(--ink-soft); display:block }
+.tessera .nm { font-weight:700; font-size:calc(var(--S)*.126); line-height:1.15; max-height:2.3em; overflow:hidden }
+.grigliaT { display:grid; justify-content:center }
 body { background:#000; }
 .canvas { position:relative; width:var(--w); height:var(--h); overflow:hidden; }
 .canvas.crema { background:var(--bg); color:var(--ink); --acc:#ce5f36; --soft:var(--ink-soft); }

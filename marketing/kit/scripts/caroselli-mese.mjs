@@ -11,7 +11,7 @@ const CATALOGO = JSON.parse(readFileSync(path.join(root, 'marketing/kit/scripts/
 
 const CONF = {
   C1: {
-    cartella: '2026-11-24-C1-carosello-novembre-nel-carrello', mese: 11, nome: 'novembre',
+    cartella: '2026-11-25-C1-carosello-novembre-nel-carrello', mese: 11, nome: 'novembre',
     titoli: ['Pasta e *fagioli*', 'Gnocchi al *gorgonzola* e noci', '*Verza* e salsiccia', 'Insalata di *melograno* e finocchi', 'Monte *Bianco*'],
     copertina: ['Fagioli borlotti', 'Gorgonzola', 'Verza', 'Melograno', 'Castagne', 'Noci'],
     frutta: null,
@@ -122,7 +122,7 @@ function slides(c) {
 
 const TESTI = {
   C1: {
-    quando: "Martedì 24 novembre 2026 alle 12:30 (piano d'inverno, settimana 4). Carosello 8 slide, formato 4:5: tocca l'icona del formato prima di Seleziona più. Fatto per essere salvato.",
+    quando: "Mercoledì 25 novembre 2026 alle 12:30 (piano d'inverno, settimana 4). Carosello 8 slide, formato 4:5: tocca l'icona del formato prima di Seleziona più. Fatto per essere salvato.",
     didascalia: `Cosa mettere nel carrello a novembre 🛒
 
 Cinque piatti di stagione, con gli ingredienti già pronti come lista della spesa: pasta e fagioli, gnocchi al gorgonzola e noci, verza e salsiccia, insalata di melograno e finocchi, Monte Bianco. In fondo, la frutta e la verdura di novembre.
