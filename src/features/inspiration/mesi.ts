@@ -1166,7 +1166,7 @@ export const MESI: readonly MeseIspirazioni[] = [
       },
       {
         nome: 'Insalata di rinforzo',
-        idea: 'Il contorno napoletano della vigilia, che si "rinforza" fino a Capodanno.',
+        idea: 'Il contorno napoletano delle feste: cavolfiore, olive, capperi e acciughe.',
         ingredienti: [
           'Cavolfiore',
           'Giardiniera',
@@ -1180,14 +1180,14 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Dividi mezzo cavolfiore in cimette e lessale in acqua salata per 6-8 minuti: devono restare croccanti. Scolale e lasciale raffreddare.',
           'Taglia a pezzetti 120 g di giardiniera e qualche acciuga, sciacqua un cucchiaio di capperi e prendi una manciata di olive verdi e nere.',
           "Mescola tutto con il cavolfiore e condisci con 3 cucchiai d'olio e uno d'aceto.",
-          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno e, come vuole la tradizione, si rinforza con qualcosa di nuovo ogni volta che cala.",
+          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno: se cala, aggiungi altro cavolfiore e sottaceti.",
         ],
       },
       {
-        nome: 'Tiramisù al panettone',
-        idea: 'Un modo per finire il panettone avanzato.',
+        nome: 'Tiramisù',
+        idea: 'Il dolce nato a Treviso: savoiardi, caffè e mascarpone, niente di più.',
         ingredienti: [
-          'Panettone',
+          'Savoiardi',
           'Mascarpone',
           'Uova',
           'Zucchero',
@@ -1195,10 +1195,11 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Cacao amaro',
         ],
         procedimento: [
-          'Prepara una moka di caffè (circa 150 ml) e lasciala raffreddare.',
-          'Sbatti 2 tuorli di uova freschissime con 40 g di zucchero finché sono chiari e spumosi, poi incorpora 200 g di mascarpone. Monta i 2 albumi a neve e uniscili piano alla crema.',
-          'Taglia 4 fette di panettone (circa 200 g) e bagnale appena nel caffè.',
-          'In due bicchieri o in una pirofila piccola alterna panettone e crema, finendo con la crema. Spolvera di cacao amaro e tieni in frigo almeno 2 ore.',
+          'Prepara una moka di caffè (circa 200 ml), senza zucchero, versalo in un piatto fondo e lascialo raffreddare.',
+          'Sbatti 2 tuorli di uova freschissime con 50 g di zucchero finché sono chiari e spumosi, poi incorpora 250 g di mascarpone a cucchiaiate, fino a una crema liscia.',
+          'Passa i savoiardi (circa 150 g) nel caffè uno alla volta, un attimo per lato: devono bagnarsi senza sfaldarsi. Fai uno strato sul fondo di una pirofila piccola.',
+          'Copri con metà della crema, fai un altro strato di savoiardi bagnati e finisci con la crema rimasta.',
+          'Tieni in frigo almeno 4 ore, meglio una notte. Spolvera di cacao amaro appena prima di servire.',
         ],
       },
     ],
