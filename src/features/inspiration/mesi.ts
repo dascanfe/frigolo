@@ -71,7 +71,7 @@ export const MESI: readonly MeseIspirazioni[] = [
         ],
         procedimento: [
           "Trita mezza cipolla, una carota e un gambo di sedano e falli appassire in pentola con 3 cucchiai d'olio, a fuoco basso, per 10 minuti.",
-          "Aggiungi una patata a cubetti, 250 g tra cavolo nero e verza tagliati a strisce e 2 pelati schiacciati. Frulla metà di una scatola di fagioli cannellini con un po' d'acqua e versala in pentola.",
+          "Aggiungi una patata a cubetti, 250 g tra cavolo nero e verza tagliati a strisce (se le trovi, anche qualche foglia di bietola) e 2 pelati schiacciati. Frulla metà di una scatola di fagioli cannellini con un po' d'acqua e versala in pentola.",
           "Copri d'acqua, sala e cuoci 45 minuti a fuoco medio-basso. Negli ultimi minuti unisci il resto dei fagioli.",
           "Metti nei piatti 2-3 fette di pane raffermo, versaci sopra la zuppa e lascia riposare. Il giorno dopo riscaldala e servila con un giro d'olio a crudo.",
         ],
@@ -279,7 +279,7 @@ export const MESI: readonly MeseIspirazioni[] = [
         ],
         procedimento: [
           "Togli a 4 carciofi le foglie esterne dure, taglia le punte e pela il gambo lasciandone 4-5 cm. Strofinali con mezzo limone e allarga un po' le foglie al centro.",
-          "Trita un ciuffo di menta e uno di prezzemolo con uno spicchio d'aglio, sala e metti il trito al centro dei carciofi.",
+          "Trita un ciuffo di mentuccia (o menta) e uno di prezzemolo con uno spicchio d'aglio, sala e metti il trito al centro dei carciofi.",
           "Sistemali a testa in giù in un tegame stretto, perché stiano in piedi, con 4 cucchiai d'olio, mezzo bicchiere di vino bianco e acqua fino a metà altezza.",
           'Copri e cuoci a fuoco basso per 30-35 minuti, finché una forchetta entra senza fatica. Servili con il loro fondo di cottura.',
         ],
@@ -887,6 +887,7 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Concentrato di pomodoro',
           'Olive',
           'Capperi',
+          'Pinoli',
           'Aceto',
           'Zucchero',
           'Olio extravergine',
@@ -894,8 +895,8 @@ export const MESI: readonly MeseIspirazioni[] = [
         procedimento: [
           'Taglia a cubetti 2 melanzane (circa 500 g) e friggile poche alla volta in olio caldo, finché sono dorate. Scolale su carta assorbente.',
           "In un tegame fai appassire una cipolla a fette con 2 cucchiai d'olio, aggiungi 2 gambi di sedano a pezzetti e cuoci 5 minuti.",
-          'Unisci una manciata di olive verdi, un cucchiaio di capperi sciacquati e un cucchiaio di concentrato sciolto in poca acqua, e cuoci coperto a fuoco basso per 10 minuti.',
-          "Aggiungi 3 cucchiai d'aceto e uno e mezzo di zucchero, alza la fiamma finché l'odore d'aceto svanisce, poi unisci le melanzane. Servila fredda o a temperatura ambiente.",
+          'Unisci una manciata di olive verdi, un cucchiaio di capperi sciacquati, un cucchiaio di pinoli e un cucchiaio di concentrato sciolto in poca acqua, e cuoci coperto a fuoco basso per 10 minuti.',
+          "Aggiungi 3 cucchiai d'aceto e uno e mezzo di zucchero, alza la fiamma finché l'odore d'aceto svanisce, poi unisci le melanzane. Se ce l'hai, finisci con qualche foglia di basilico. Servila fredda o a temperatura ambiente.",
         ],
       },
       {
