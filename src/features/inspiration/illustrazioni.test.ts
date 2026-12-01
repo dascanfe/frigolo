@@ -1,6 +1,11 @@
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ILLUSTRAZIONI, illustrazioneDelPiatto, slugPiatto } from './illustrazioni'
+import {
+  ILLUSTRAZIONI,
+  SENZA_ILLUSTRAZIONE,
+  illustrazioneDelPiatto,
+  slugPiatto,
+} from './illustrazioni'
 import { MESI } from './mesi'
 
 const CARTELLA = new URL('../../../public/ricette/', import.meta.url)
@@ -11,7 +16,7 @@ describe('illustrazioni delle ricette', () => {
   it('slugPiatto toglie accenti, apostrofi e virgole', () => {
     expect(slugPiatto("Torta all'arancia")).toBe('torta-all-arancia')
     expect(slugPiatto('Rucola, fragole e grana')).toBe('rucola-fragole-e-grana')
-    expect(slugPiatto('Tiramisù al panettone')).toBe('tiramisu-al-panettone')
+    expect(slugPiatto('Baccalà in umido')).toBe('baccala-in-umido')
   })
 
   it('ogni piatto ha uno slug diverso', () => {
@@ -33,8 +38,18 @@ describe('illustrazioni delle ricette', () => {
     }
   })
 
-  it('ogni piatto ha la sua illustrazione', () => {
-    for (const nome of piatti) expect(illustrazioneDelPiatto(nome), nome).not.toBeNull()
+  it('ogni piatto ha la sua illustrazione, tranne quelli dichiarati in attesa', () => {
+    for (const nome of piatti) {
+      if (SENZA_ILLUSTRAZIONE.has(slugPiatto(nome))) continue
+      expect(illustrazioneDelPiatto(nome), nome).not.toBeNull()
+    }
+  })
+
+  it('i piatti in attesa di illustrazione esistono e non hanno già il disegno', () => {
+    for (const slug of SENZA_ILLUSTRAZIONE) {
+      expect(slugPiatti.has(slug), `piatto inesistente: ${slug}`).toBe(true)
+      expect(ILLUSTRAZIONI.has(slug), `${slug} ha già il disegno`).toBe(false)
+    }
   })
 
   it('un piatto senza illustrazione restituisce null', () => {

@@ -16,7 +16,7 @@ export function slugPiatto(nome: string): string {
     .replace(/^-|-$/g, '')
 }
 
-/** Piatti che hanno l'illustrazione (oggi tutti e 60) */
+/** Piatti che hanno l'illustrazione (tutti tranne quelli in SENZA_ILLUSTRAZIONE) */
 export const ILLUSTRAZIONI: ReadonlySet<string> = new Set([
   'agnello-al-forno-con-patate',
   'baccala-in-umido',
@@ -71,7 +71,6 @@ export const ILLUSTRAZIONI: ReadonlySet<string> = new Set([
   'spaghetti-alle-zucchine',
   'spaghetti-con-i-pomodorini-freschi',
   'spezzatino-con-patate',
-  'tiramisu-al-panettone',
   'torta-all-arancia',
   'tortellini-in-brodo',
   'verza-e-salsiccia',
@@ -79,6 +78,12 @@ export const ILLUSTRAZIONI: ReadonlySet<string> = new Set([
   'zucchine-alla-scapece',
   'zucchine-ripiene',
 ])
+
+/**
+ * Piatti nuovi che aspettano ancora il disegno: per ora si vedono senza.
+ * Quando arriva l'illustrazione, il piatto passa da qui a ILLUSTRAZIONI.
+ */
+export const SENZA_ILLUSTRAZIONE: ReadonlySet<string> = new Set(['tiramisu'])
 
 /** Indirizzo dell'illustrazione del piatto, o null se non c'è ancora */
 export function illustrazioneDelPiatto(nome: string): string | null {
