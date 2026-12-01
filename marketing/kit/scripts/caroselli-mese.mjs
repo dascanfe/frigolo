@@ -199,13 +199,13 @@ Link nella bio 💚
 #frigolo #listadellaspesa #dicembre #natale #cenone #cucinaitaliana #spesaintelligente #ricettedinatale`,
     alt: [
       'Copertina arancione: "Cosa mettere nel carrello a dicembre", con tre illustrazioni di piatti in stile adesivo (tortellini in brodo, tiramisù, cotechino con lenticchie) leggermente ruotate e il frigorifero Frigolo contento.',
-      'Tortellini in brodo: illustrazione del piatto, "4 passi, per 2 persone", e i sette ingredienti da prendere con la loro icona (tortellini, carne per brodo, gallina, carote, sedano, cipolle, Parmigiano Reggiano).',
-      'Baccalà in umido: illustrazione del piatto, "4 passi, per 2 persone", e gli otto ingredienti da prendere con la loro icona (baccalà, polpa di pomodoro, cipolle, olive, capperi, farina 00, prezzemolo, olio extravergine).',
+      'Tortellini in brodo: illustrazione del piatto, "4 passi, per 2 persone", e gli otto ingredienti da prendere con la loro icona (tortellini, carne per brodo, gallina, carote, sedano, cipolle, chiodi di garofano, Parmigiano Reggiano).',
+      'Baccalà in umido: illustrazione del piatto, "4 passi, per 2 persone", e gli otto ingredienti da prendere con la loro icona (baccalà, polpa di pomodoro, cipolle, olive, capperi, farina 00, origano, olio extravergine).',
       'Cotechino con lenticchie: illustrazione del piatto, "4 passi, per 2 persone", e i nove ingredienti da prendere con la loro icona (cotechino, lenticchie, carote, sedano, cipolle, alloro, rosmarino, brodo vegetale, olio extravergine).',
       'Insalata di rinforzo: illustrazione del piatto, "4 passi, per 2 persone", e i sette ingredienti da prendere con la loro icona (cavolfiore, giardiniera, olive, acciughe sott\'olio, capperi, aceto, olio extravergine).',
       'Tiramisù: illustrazione del dolce, "5 passi, per 2 persone", e i sei ingredienti da prendere con la loro icona (savoiardi, mascarpone, uova, zucchero, caffè macinato, cacao amaro).',
       'Frutta e verdura di dicembre dal catalogo dell\'app, in tante piccole etichette con la loro icona.',
-      'La pagina Ispirazioni dell\'app con il piatto Tortellini in brodo e il procedimento "Come si fa" aperto, con le dosi per 2 persone; accanto la scritta "Ogni mese, nell\'app" e Frigolo contento.',
+      'La pagina Ispirazioni dell\'app con il piatto Tortellini in brodo, la sua illustrazione, gli otto ingredienti e il procedimento "Come si fa" aperto, con le dosi per 2 persone; accanto la scritta "Ogni mese, nell\'app" e Frigolo contento.',
     ],
   },
 }
