@@ -32,6 +32,40 @@ Provato solo in locale (migration 0001-0023, utenti di `supabase/checks/seed_dev
 
 ## Diario
 
+### 2026-11-22 - Utilizzo delle sezioni e delle ricette (branch `fragola/analitiche-uso`, versione 2.6.0)
+
+- Migration 0033: `metrics_record_visit(p_sezione)` (elenco chiuso, limite 'visita' 200
+  l'ora) e `metrics_record_recipe(p_piatto)` (limite 'ricetta' 60 l'ora, piatto solo se è in
+  `metrics.piatti`, i 60 slug di `mesi.ts`); `metrics.event_days` per le persone diverse
+  (180 giorni, cascade con l'account); `metrics.utilizzo(da, a)` in `metrics_app`,
+  `periodo` e `periodo_corto`. Test che tiene allineati gli slug della migration e di `mesi.ts`.
+- Client: `recordVisit` nel layout al cambio rotta (tetto 20 per sezione per apertura),
+  scontrino all'apertura del foglio, `recordRecipe` all'apertura di "Come si fa" (un piatto
+  una volta per apertura, tetto 30). Il client Supabase in `telemetry.ts` si carica una volta.
+- Provato in locale nel browser e con le RPC (account demo): conteggi, scarto di
+  sezioni e piatti inventati, limite 200, account esclusi, cancellazione a cascata.
+- Cruscotto e informativa del sito nel pacchetto FTP `2026-11-22-utilizzo` (fuori dal repo).
+
+### 2026-11-20 - Recupero password (branch `fragola/recupero-password`, versione 2.4.1)
+
+- Ripreso il lavoro interrotto (stash "recupero-password-annullato"; il commit `95c348f` era già
+  in `main`) e completato.
+- Accesso: sotto "Entra" il link "Non ricordi la password? Creane una nuova".
+- `ForgotPasswordScreen.tsx` su `/password-dimenticata` (`authRoute.ts`, `useSignedOutRoute.ts`:
+  indirizzo vero, tasto indietro del telefono e freccia come nel resto dell'app). Email già
+  compilata se scritta nell'accesso, Turnstile (`action="recovery"`), "Mandami il link", poi
+  "Controlla la posta" con spam e durata di 1 ora. Stesso messaggio per email non registrate;
+  rete assente e limite di invii con i messaggi di `describeAuthError`.
+- `UpdatePasswordScreen.tsx`: "Nuova password" e "Conferma password" con mostra/nascondi, regole
+  spuntate (`passwordRules.ts`, minimo 10), "Password cambiata!" e "Vai alla tua lista". Link
+  scaduto o usato: schermata "Questo link non vale più" con "Chiedi un link nuovo"; se la sessione
+  del link scade mentre si scrive, la stessa spiegazione nella pagina.
+- Mail `recovery`: oggetto e pulsante "Crea una nuova password", durata in grassetto, link di
+  riserva che va a capo solo nell'indirizzo. In produzione serve `supabase config push`.
+- Provato in locale con `giulia@frigolo.test` (Mailpit, password riportata a quella di prima).
+  Il Supabase locale legge i template dal worktree di Basilio: la mail nuova l'ho vista
+  rimandando in Mailpit il template di questo branch con il token vero.
+
 ### 2026-11-20 - Ricette nelle Ispirazioni (branch `fragola/ricette`, versione 2.4.0)
 
 - `mesi.ts`: 60 piatti rivisti (16 nuovi, scelti per stagione e varietà: primi, secondi, contorni,
