@@ -71,7 +71,7 @@ export const MESI: readonly MeseIspirazioni[] = [
         ],
         procedimento: [
           "Trita mezza cipolla, una carota e un gambo di sedano e falli appassire in pentola con 3 cucchiai d'olio, a fuoco basso, per 10 minuti.",
-          "Aggiungi una patata a cubetti, 250 g tra cavolo nero e verza tagliati a strisce e 2 pelati schiacciati. Frulla metà di una scatola di fagioli cannellini con un po' d'acqua e versala in pentola.",
+          "Aggiungi una patata a cubetti, 250 g tra cavolo nero e verza tagliati a strisce (se le trovi, anche qualche foglia di bietola) e 2 pelati schiacciati. Frulla metà di una scatola di fagioli cannellini con un po' d'acqua e versala in pentola.",
           "Copri d'acqua, sala e cuoci 45 minuti a fuoco medio-basso. Negli ultimi minuti unisci il resto dei fagioli.",
           "Metti nei piatti 2-3 fette di pane raffermo, versaci sopra la zuppa e lascia riposare. Il giorno dopo riscaldala e servila con un giro d'olio a crudo.",
         ],
@@ -279,7 +279,7 @@ export const MESI: readonly MeseIspirazioni[] = [
         ],
         procedimento: [
           "Togli a 4 carciofi le foglie esterne dure, taglia le punte e pela il gambo lasciandone 4-5 cm. Strofinali con mezzo limone e allarga un po' le foglie al centro.",
-          "Trita un ciuffo di menta e uno di prezzemolo con uno spicchio d'aglio, sala e metti il trito al centro dei carciofi.",
+          "Trita un ciuffo di mentuccia (o menta) e uno di prezzemolo con uno spicchio d'aglio, sala e metti il trito al centro dei carciofi.",
           "Sistemali a testa in giù in un tegame stretto, perché stiano in piedi, con 4 cucchiai d'olio, mezzo bicchiere di vino bianco e acqua fino a metà altezza.",
           'Copri e cuoci a fuoco basso per 30-35 minuti, finché una forchetta entra senza fatica. Servili con il loro fondo di cottura.',
         ],
@@ -887,6 +887,7 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Concentrato di pomodoro',
           'Olive',
           'Capperi',
+          'Pinoli',
           'Aceto',
           'Zucchero',
           'Olio extravergine',
@@ -894,8 +895,8 @@ export const MESI: readonly MeseIspirazioni[] = [
         procedimento: [
           'Taglia a cubetti 2 melanzane (circa 500 g) e friggile poche alla volta in olio caldo, finché sono dorate. Scolale su carta assorbente.',
           "In un tegame fai appassire una cipolla a fette con 2 cucchiai d'olio, aggiungi 2 gambi di sedano a pezzetti e cuoci 5 minuti.",
-          'Unisci una manciata di olive verdi, un cucchiaio di capperi sciacquati e un cucchiaio di concentrato sciolto in poca acqua, e cuoci coperto a fuoco basso per 10 minuti.',
-          "Aggiungi 3 cucchiai d'aceto e uno e mezzo di zucchero, alza la fiamma finché l'odore d'aceto svanisce, poi unisci le melanzane. Servila fredda o a temperatura ambiente.",
+          'Unisci una manciata di olive verdi, un cucchiaio di capperi sciacquati, un cucchiaio di pinoli e un cucchiaio di concentrato sciolto in poca acqua, e cuoci coperto a fuoco basso per 10 minuti.',
+          "Aggiungi 3 cucchiai d'aceto e uno e mezzo di zucchero, alza la fiamma finché l'odore d'aceto svanisce, poi unisci le melanzane. Se ce l'hai, finisci con qualche foglia di basilico. Servila fredda o a temperatura ambiente.",
         ],
       },
       {
@@ -1114,10 +1115,11 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Carote',
           'Sedano',
           'Cipolle',
+          'Chiodi di garofano',
           'Parmigiano Reggiano',
         ],
         procedimento: [
-          "Metti in una pentola 500 g di carne per brodo, un quarto di gallina, una carota, un gambo di sedano e mezza cipolla. Copri con 2 litri d'acqua fredda e un pizzico di sale.",
+          "Metti in una pentola 500 g di carne per brodo, un quarto di gallina, una carota, un gambo di sedano e mezza cipolla con 2 chiodi di garofano infilzati. Copri con 2 litri d'acqua fredda e un pizzico di sale.",
           'Porta a bollore e cuoci a fuoco basso, con il coperchio socchiuso, per almeno 2 ore e mezza, togliendo la schiuma nei primi minuti.',
           'Filtra il brodo e riportane a bollore circa un litro. La carne è ottima come bollito per il giorno dopo.',
           'Cuoci 200 g di tortellini per il tempo indicato e servili nel brodo con una spolverata di parmigiano.',
@@ -1133,14 +1135,14 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Olive',
           'Capperi',
           'Farina 00',
-          'Prezzemolo',
+          'Origano',
           'Olio extravergine',
         ],
         procedimento: [
           "Compra 400 g di baccalà già ammollato, oppure tienilo in acqua fredda in frigo per 2-3 giorni cambiando l'acqua due volte al giorno. Taglialo a pezzi, asciugalo e infarinalo.",
           "In un tegame fai appassire una cipolla a fette con 3 cucchiai d'olio per 10 minuti, poi aggiungi 300 g di polpa di pomodoro e cuoci 15 minuti.",
           "Intanto dora il baccalà in padella con un filo d'olio, 2-3 minuti per lato.",
-          'Mettilo nel sugo con una manciata di olive e un cucchiaio di capperi sciacquati, copri e cuoci 10 minuti a fuoco basso. Finisci con prezzemolo tritato.',
+          'Mettilo nel sugo con una manciata di olive e un cucchiaio di capperi sciacquati, copri e cuoci 10 minuti a fuoco basso. Finisci con un pizzico di origano.',
         ],
       },
       {
@@ -1166,7 +1168,7 @@ export const MESI: readonly MeseIspirazioni[] = [
       },
       {
         nome: 'Insalata di rinforzo',
-        idea: 'Il contorno napoletano della vigilia, che si "rinforza" fino a Capodanno.',
+        idea: 'Il contorno napoletano delle feste: cavolfiore, olive, capperi e acciughe.',
         ingredienti: [
           'Cavolfiore',
           'Giardiniera',
@@ -1178,16 +1180,16 @@ export const MESI: readonly MeseIspirazioni[] = [
         ],
         procedimento: [
           'Dividi mezzo cavolfiore in cimette e lessale in acqua salata per 6-8 minuti: devono restare croccanti. Scolale e lasciale raffreddare.',
-          'Taglia a pezzetti 120 g di giardiniera e qualche acciuga, sciacqua un cucchiaio di capperi e prendi una manciata di olive verdi e nere.',
+          "Taglia a pezzetti 120 g di giardiniera e qualche acciuga, sciacqua un cucchiaio di capperi e prendi una manciata di olive verdi e nere. Se le trovi, aggiungi un paio di papaccelle sott'aceto a fettine: sono il tocco napoletano.",
           "Mescola tutto con il cavolfiore e condisci con 3 cucchiai d'olio e uno d'aceto.",
-          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno e, come vuole la tradizione, si rinforza con qualcosa di nuovo ogni volta che cala.",
+          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno: se cala, aggiungi altro cavolfiore e sottaceti.",
         ],
       },
       {
-        nome: 'Tiramisù al panettone',
-        idea: 'Un modo per finire il panettone avanzato.',
+        nome: 'Tiramisù',
+        idea: 'Il dolce nato a Treviso: savoiardi, caffè e mascarpone, niente di più.',
         ingredienti: [
-          'Panettone',
+          'Savoiardi',
           'Mascarpone',
           'Uova',
           'Zucchero',
@@ -1195,10 +1197,11 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Cacao amaro',
         ],
         procedimento: [
-          'Prepara una moka di caffè (circa 150 ml) e lasciala raffreddare.',
-          'Sbatti 2 tuorli di uova freschissime con 40 g di zucchero finché sono chiari e spumosi, poi incorpora 200 g di mascarpone. Monta i 2 albumi a neve e uniscili piano alla crema.',
-          'Taglia 4 fette di panettone (circa 200 g) e bagnale appena nel caffè.',
-          'In due bicchieri o in una pirofila piccola alterna panettone e crema, finendo con la crema. Spolvera di cacao amaro e tieni in frigo almeno 2 ore.',
+          'Prepara una moka di caffè (circa 100 ml), senza zucchero, versalo in un piatto fondo e lascialo raffreddare.',
+          'Sbatti 2 tuorli di uova freschissime con 40 g di zucchero finché sono chiari e spumosi, poi incorpora 200 g di mascarpone a cucchiaiate, fino a una crema liscia.',
+          'Passa i savoiardi (circa 80 g, una decina) nel caffè uno alla volta, un attimo per lato: devono bagnarsi senza sfaldarsi. Fai uno strato sul fondo di una pirofila piccola.',
+          'Copri con metà della crema, fai un altro strato di savoiardi bagnati e finisci con la crema rimasta.',
+          'Tieni in frigo almeno 4 ore, meglio una notte. Spolvera di cacao amaro appena prima di servire.',
         ],
       },
     ],

@@ -63,6 +63,7 @@ export function ListScreen() {
   useFlipPlay()
   const [sheetTarget, setSheetTarget] = useState<EntrySheetTarget | null>(null)
   const [query, setQuery] = useState('')
+  const searchInputRef = useRef<HTMLInputElement>(null)
   const [createRequest, setCreateRequest] = useState<CreateItemRequest | null>(null)
   const history = usePurchaseHistoryQuery(household.id)
   const recentTrips = useRecentTripItems(household.id)
@@ -154,18 +155,23 @@ export function ListScreen() {
     return () => clearTimeout(timer)
   }, [searching, searchEmpty, search.query])
 
-  /** Chiude la ricerca: campo vuoto, tastiera chiusa, torna la lista */
-  function finishSearch() {
+  /**
+   * Dopo un'aggiunta dalla ricerca: campo vuoto ma ancora attivo, così la
+   * tastiera resta aperta e si cerca subito il prodotto successivo.
+   * Il focus si rimette dentro il gesto dell'utente, altrimenti iOS non
+   * riapre la tastiera.
+   */
+  function continueSearch() {
     setQuery('')
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    searchInputRef.current?.focus()
   }
 
-  /** Tap su un risultato: aggiunge (o toglie se è già in lista) e torna alla lista */
+  /** Tap su un risultato: aggiunge (o toglie se è già in lista) e svuota la ricerca */
   function toggleResult(item: Item) {
     const entry = list.entryByItemId.get(item.id)
     if (entry) mutations.remove(entry.id)
     else addItem(item)
-    finishSearch()
+    continueSearch()
   }
 
   /** Invio: aggiunge il primo risultato non ancora in lista, altrimenti crea */
@@ -173,7 +179,7 @@ export function ListScreen() {
     const first = search.results.find((item) => !list.entryByItemId.has(item.id))
     if (first) {
       addItem(first)
-      finishSearch()
+      continueSearch()
     } else if (search.canCreate) {
       setCreateRequest({ name: query })
     }
@@ -251,6 +257,7 @@ export function ListScreen() {
         value={query}
         onChange={(v) => setQuery(capitalizeFirst(v))}
         onSubmit={submitSearch}
+        inputRef={searchInputRef}
       />
 
       {!searching && !isEmpty && <ShareNudge />}
@@ -291,7 +298,9 @@ export function ListScreen() {
       )}
 
       {searching ? (
-        <>
+        // il tap sui risultati non toglie il focus al campo di ricerca:
+        // la tastiera resta aperta tra un'aggiunta e l'altra
+        <div onMouseDown={(event) => event.preventDefault()}>
           <SectionHeader title={t.list.results} count={search.results.length} />
           {search.results.length === 0 && !search.canCreate ? (
             <EmptyState
@@ -339,7 +348,7 @@ export function ListScreen() {
               )}
             </ProductGrid>
           )}
-        </>
+        </div>
       ) : isEmpty ? (
         <>
           <div className="px-4 pt-6 pb-4 text-center">

@@ -91,6 +91,15 @@ p.t { position:absolute; left:80px; right:80px; font-size:44px; line-height:1.32
 .scontrino .tot { border-top:4px dashed rgba(58,44,33,.3); margin-top:14px; padding-top:20px; display:flex; justify-content:space-between; font-size:38px; font-family:var(--font-display) }
 .telefono { position:absolute; padding:14px; border-radius:66px; background:#2a1219; box-shadow:0 26px 60px rgba(40,10,20,.32) }
 .telefono img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:52px }
+.ip18 { position:absolute; filter:drop-shadow(0 34px 44px rgba(30,10,15,.28)) drop-shadow(0 8px 14px rgba(30,10,15,.16)) }
+.ip18-corpo { position:relative; box-sizing:border-box; width:100%; height:100%; background:linear-gradient(90deg,#9ea1a6 0%,#eef0f2 2.5%,#c4c7cb 6%,#d9dbde 50%,#c4c7cb 94%,#eef0f2 97.5%,#9ea1a6 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.75), inset 0 0 0 2px rgba(90,92,96,.35) }
+.ip18-vetro { box-sizing:border-box; width:100%; height:100%; background:#050506; box-shadow:inset 0 0 0 1.5px #1c1c1f }
+.ip18-schermo { position:relative; overflow:hidden; width:100%; height:100%; background:#000 }
+.ip18-schermo img { display:block; width:100%; height:100%; object-fit:cover }
+.ip18-schermo:after { content:''; position:absolute; inset:0; background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 46%); pointer-events:none }
+.ip18-tasto { position:absolute; border-radius:3px; background:linear-gradient(90deg,#8d9095,#e3e5e8 45%,#a7aaaf) }
+.ip18-cc { background:linear-gradient(90deg,#5b5e63,#2a2c30 50%,#6d7075) }
+.ip18-antenna { position:absolute; height:3px; background:rgba(120,122,126,.55) }
 .bolla { position:absolute; max-width:640px; padding:24px 34px; border-radius:38px; font-size:42px; font-weight:700; line-height:1.2; box-shadow:0 6px 0 rgba(58,44,33,.08) }
 .bolla .chi { display:block; font-size:26px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; opacity:.75 }
 .bolla.altri { background:#fffaf2; color:var(--ink); border-bottom-left-radius:10px }
@@ -164,6 +173,29 @@ export async function pubblica({ cartella, slides, formato = 'carosello', quando
   fsAll.rmSync(path.join(DA_PUBBLICARE, cartella, 'DA-FARE.txt'), { force: true })
   console.log(cartella, files.length, 'immagini')
   return files
+}
+
+/** iPhone 18 Pro intero (6,3", proporzioni reali del 17/18 Pro): cornice in alluminio, vetro nero sottile,
+ *  tasto Azione, volume, tasto laterale, Controllo fotocamera e linee delle antenne.
+ *  La schermata (1170x2532) ha già status bar e Dynamic Island. */
+export function iphone(file, { left, top, width, rot = 0, extra = '' }) {
+  const f = Math.max(4, Math.round(width * 0.013))
+  const b = Math.round(width * 0.021)
+  const sw = width - 2 * (f + b)
+  const sh = Math.round((sw * 2532) / 1170)
+  const h = sh + 2 * (f + b)
+  const R = Math.round(width * 0.165)
+  const sporge = Math.max(3, Math.round(width * 0.008))
+  const tasto = (lato, da, a, cls = '') =>
+    `<span class="ip18-tasto ${cls}" style="${lato}:${-sporge}px;width:${sporge + 2}px;top:${Math.round(h * da)}px;height:${Math.round(h * (a - da))}px"></span>`
+  const antenna = (lato, y) => `<span class="ip18-antenna" style="${lato}:0;width:${f}px;top:${Math.round(h * y)}px"></span>`
+  return `<div class="ip18" style="left:${left}px;top:${top}px;width:${width}px;height:${h}px;${rot ? `transform:rotate(${rot}deg);` : ''}${extra}">` +
+    tasto('left', 0.168, 0.205) + tasto('left', 0.255, 0.325) + tasto('left', 0.35, 0.42) +
+    tasto('right', 0.27, 0.4) + tasto('right', 0.585, 0.645, 'ip18-cc') +
+    `<div class="ip18-corpo" style="border-radius:${R}px;padding:${f}px">` +
+    antenna('left', 0.075) + antenna('right', 0.075) + antenna('left', 0.925) + antenna('right', 0.925) +
+    `<div class="ip18-vetro" style="border-radius:${R - f}px;padding:${b}px"><div class="ip18-schermo" style="border-radius:${R - f - b}px">` +
+    `<img src="../../screenshot/${file}" alt=""></div></div></div></div>`
 }
 
 const RAPPORTO = 2532 / 1170
