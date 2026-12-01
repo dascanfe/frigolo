@@ -1166,7 +1166,7 @@ export const MESI: readonly MeseIspirazioni[] = [
       },
       {
         nome: 'Insalata di rinforzo',
-        idea: 'Il contorno napoletano della vigilia, che si "rinforza" fino a Capodanno.',
+        idea: 'Il contorno napoletano delle feste: cavolfiore, olive, capperi e acciughe.',
         ingredienti: [
           'Cavolfiore',
           'Giardiniera',
@@ -1180,7 +1180,7 @@ export const MESI: readonly MeseIspirazioni[] = [
           'Dividi mezzo cavolfiore in cimette e lessale in acqua salata per 6-8 minuti: devono restare croccanti. Scolale e lasciale raffreddare.',
           'Taglia a pezzetti 120 g di giardiniera e qualche acciuga, sciacqua un cucchiaio di capperi e prendi una manciata di olive verdi e nere.',
           "Mescola tutto con il cavolfiore e condisci con 3 cucchiai d'olio e uno d'aceto.",
-          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno e, come vuole la tradizione, si rinforza con qualcosa di nuovo ogni volta che cala.",
+          "Lascia insaporire in frigo almeno un paio d'ore. Si conserva qualche giorno: se cala, aggiungi altro cavolfiore e sottaceti.",
         ],
       },
       {
