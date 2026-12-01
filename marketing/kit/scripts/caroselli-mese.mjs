@@ -21,8 +21,8 @@ const CONF = {
   },
   C6: {
     cartella: '2026-12-01-C6-carosello-dicembre-nel-carrello', mese: 12, nome: 'dicembre',
-    titoli: ['Tortellini in *brodo*', 'Baccalà in *umido*', 'Cotechino con *lenticchie*', 'Insalata di *rinforzo*', 'Tiramisù al *panettone*'],
-    copertina: ['Tortellini', 'Baccalà', 'Cotechino', 'Cavolfiore', 'Panettone', 'Mascarpone'],
+    titoli: ['Tortellini in *brodo*', 'Baccalà in *umido*', 'Cotechino con *lenticchie*', 'Insalata di *rinforzo*', '*Tiramisù*'],
+    copertina: ['Tortellini', 'Baccalà', 'Cotechino', 'Cavolfiore', 'Savoiardi', 'Mascarpone'],
     frutta: null,
     verdura: ['Cavolfiore', 'Cavolo romanesco', 'Cavolo nero', 'Cavolini di Bruxelles', 'Radicchio', 'Finocchi', 'Porri', 'Zucca', 'Puntarelle', 'Cardi', 'Topinambur', 'Sedano rapa'],
     schermata: 'i05-ispirazioni-dicembre-comesifa.png',
@@ -149,7 +149,7 @@ Link nella bio 💚
     quando: "Martedì 1 dicembre 2026 alle 12:30 (piano d'inverno, settimana 5). Carosello 8 slide, formato 4:5: tocca l'icona del formato prima di Seleziona più. Fratello di C1: la rubrica del mese.",
     didascalia: `Cosa mettere nel carrello a dicembre 🎄
 
-Cinque piatti delle feste, con gli ingredienti già pronti come lista della spesa: tortellini in brodo, baccalà in umido, cotechino con lenticchie, insalata di rinforzo, tiramisù al panettone. In fondo, la frutta e la verdura di dicembre.
+Cinque piatti delle feste, con gli ingredienti già pronti come lista della spesa: tortellini in brodo, baccalà in umido, cotechino con lenticchie, insalata di rinforzo, tiramisù. In fondo, la frutta e la verdura di dicembre.
 
 Nell'app, in "Ispirazioni", ogni piatto ha anche "Come si fa": il procedimento passo passo, con le dosi per 2 persone. Un tocco e gli ingredienti sono in lista.
 
@@ -159,12 +159,12 @@ Link nella bio 💚
 
 #frigolo #listadellaspesa #dicembre #natale #cenone #cucinaitaliana #spesaintelligente #ricettedinatale`,
     alt: [
-      'Copertina arancione: "Cosa mettere nel carrello a dicembre", con sei tessere di prodotti (tortellini, baccalà, cotechino, cavolfiore, panettone, mascarpone) e il frigorifero Frigolo contento.',
+      'Copertina arancione: "Cosa mettere nel carrello a dicembre", con sei tessere di prodotti (tortellini, baccalà, cotechino, cavolfiore, savoiardi, mascarpone) e il frigorifero Frigolo contento.',
       'Tortellini in brodo: sette tessere dei prodotti da comprare (tortellini, carne per brodo, gallina, carote, sedano, cipolle, Parmigiano Reggiano).',
       'Baccalà in umido: una lista della spesa con baccalà, polpa di pomodoro, cipolle, olive, capperi, farina 00, prezzemolo e olio extravergine.',
       'Cotechino con lenticchie: lista con nove ingredienti (cotechino, lenticchie, carote, sedano, cipolle, alloro, rosmarino, brodo vegetale, olio extravergine).',
       'Insalata di rinforzo: sette tessere dei prodotti da comprare (cavolfiore, giardiniera, olive, acciughe sott\'olio, capperi, aceto, olio extravergine).',
-      'Tiramisù al panettone: lista con panettone, mascarpone, uova, zucchero, caffè macinato e cacao amaro.',
+      'Tiramisù: lista con savoiardi, mascarpone, uova, zucchero, caffè macinato e cacao amaro.',
       'Frutta e verdura di dicembre dal catalogo dell\'app, in tante piccole etichette con la loro icona.',
       'La pagina Ispirazioni dell\'app con il piatto Tortellini in brodo e il procedimento "Come si fa" aperto, con le dosi per 2 persone; accanto la scritta "Ogni mese, nell\'app" e Frigolo contento.',
     ],
