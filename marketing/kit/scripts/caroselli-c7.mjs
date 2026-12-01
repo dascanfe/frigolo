@@ -1,6 +1,6 @@
 // C7, carosello "Il gruppo Spesa contro Frigolo" (condivisione): la chat di gruppo disegnata, poi la stessa spesa in Frigolo.
 //   node marketing/kit/scripts/caroselli-c7.mjs
-import { fmt, esc, piede, mascotte, schermoCrop, pubblica } from './caroselli-lib.mjs'
+import { fmt, esc, piede, mascotte, pubblica, iphone } from './caroselli-lib.mjs'
 
 const CSS = `
 .chat { position:absolute; inset:0; background:#efe4d6 }
@@ -28,7 +28,7 @@ const slides = [
     m('Lele', 'ragazzi vado a fare la spesa'), m('Giulia', 'prendi il latte?'), m('Lele', 'quale?'), m('Giulia', 'quello senza lattosio'), m('Lele', 'ok'), m('Luca', 'a che ora torni?', { }),
   ]) + `<div class="pill" style="left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--cream);white-space:nowrap">Fin qui tutto bene...</div>` },
   { nome: 'chat-2', sfondo: 'crema', extraCss: CSS, body: chat('Giulia, Lele, Luca, Marta', [
-    m('Lele', 'ne ho preso due 🫠', { rot: -1 }), m('Giulia', 'perché due?'), m('Lele', 'era in offerta'), m('Marta', 'io ho già preso il latte ieri'), m('Luca', 'e il pane??', { rot: 1 }), m('Lele', 'quale pane'),
+    m('Lele', 'ne ho presi due 🫠', { rot: -1 }), m('Giulia', 'perché due?'), m('Lele', 'era in offerta'), m('Marta', 'io ho già preso il latte ieri'), m('Luca', 'e il pane??', { rot: 1 }), m('Lele', 'quale pane'),
   ]) + `<div class="pill" style="left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--cream);white-space:nowrap">Si complica...</div>` },
   { nome: 'chat-3', sfondo: 'crema', extraCss: CSS, body: chat('Giulia, Lele, Luca, Marta', [
     m('Marta', 'chi ha le uova?', { rot: -1.5 }), m('Giulia', 'la lista è nelle note', { rot: 1 }), m('Luca', 'quale lista', { ml: 40 }), m('Lele', 'sono in corsia 4', { forte: true, rot: -1 }), m('Luca', 'il pane??????', { forte: true, rot: 1.5 }), m('Marta', 'ho scritto sopra 20 messaggi fa', { rot: -1 }), m('Giulia', 'non trovo niente nella chat', { rot: .8 }),
@@ -36,12 +36,12 @@ const slides = [
   { nome: 'frigolo-1', sfondo: 'menta', extraCss: CSS, body:
     `<div class="etichetta" style="top:92px">La stessa spesa, in Frigolo</div>` +
     `<div class="col2" style="top:200px"><h1 style="font-size:84px">${fmt('Il latte è *uno*, e c\'è scritto quale')}</h1><p class="t" style="margin-top:28px;font-size:40px">Tutti vedono la stessa lista, e la nota resta lì.</p></div>` +
-    schermoCrop('h02-lista-lele.png', { left: 480, top: 150, width: 560, da: 0.05, a: 0.88 }) +
+    iphone('h02-lista-lele.png', { left: 545, top: 190, width: 455 }) +
     mascotte('contenta', 'width:300px;left:80px;top:900px') + piede(5 - 0, tot, { destra: '4/6' }).replace('5/', '4/') },
   { nome: 'frigolo-2', sfondo: 'crema', extraCss: CSS, body:
     `<div class="etichetta" style="top:92px">E il pane?</div>` +
     `<div class="col2" style="top:200px;left:610px;width:390px"><h1 style="font-size:78px">${fmt('Nel *carrello*, in verde')}</h1><p class="t" style="margin-top:28px;font-size:40px">Chi lo prende lo tocca, e gli altri lo vedono subito.</p></div>` +
-    schermoCrop('h04-carrello.png', { left: 40, top: 150, width: 540, da: 0.04, a: 0.88 }) + piede(5, tot) },
+    iphone('h04-carrello.png', { left: 80, top: 190, width: 455 }) + piede(5, tot) },
   { nome: 'chiusura', sfondo: 'inchiostro', extraCss: CSS, body:
     `<div class="macchia" style="width:900px;height:900px;right:-340px;bottom:-380px"></div>` +
     `<h1 style="top:190px;font-size:112px;text-align:center">${fmt('Una lista,|non *47* messaggi')}</h1>` +
@@ -55,7 +55,7 @@ await pubblica({
   quando: "Mercoledì 9 dicembre 2026 alle 12:30 (piano d'inverno, settimana 6). Carosello 6 slide, formato 4:5: tocca l'icona del formato prima di Seleziona più. Versione a immagini del vecchio Reel R4. Chiedi nei commenti: \"Com'è la chat della tua spesa?\".",
   didascalia: `Il gruppo "Spesa" contro Frigolo 😅
 
-"Hai preso il latte?" "Quale?" "Quello senza lattosio." "Ne ho preso due." "E il pane??" Poi 47 messaggi e nessuno trova niente.
+"Hai preso il latte?" "Quale?" "Quello senza lattosio." "Ne ho presi due." "E il pane??" Poi 47 messaggi e nessuno trova niente.
 
 La stessa spesa in Frigolo: una lista sola, con il latte scritto una volta (e quale), i prodotti nel carrello in verde e tutti che vedono la stessa cosa, in tempo reale. Fino a 5 persone, si entra con un link.
 
@@ -66,7 +66,7 @@ Link nella bio 💚
 #frigolo #listadellaspesa #chatdigruppo #coinquilini #famiglia #spesa #humor #organizzazione`,
   alt: [
     'Una chat di gruppo disegnata, chiamata "Spesa": "prendi il latte?", "quale?", "quello senza lattosio". Sotto la scritta "Fin qui tutto bene...".',
-    'La chat continua: "ne ho preso due", "perché due?", "era in offerta", "e il pane??". Sotto la scritta "Si complica...".',
+    'La chat continua: "ne ho presi due", "perché due?", "era in offerta", "e il pane??". Sotto la scritta "Si complica...".',
     'La chat è caotica, con messaggi storti e maiuscoli, e un bollino "47 messaggi".',
     'La stessa spesa in Frigolo: la lista con il latte e la nota "Quello senza lattosio", accanto a Frigolo contento.',
     'Frigolo con tre prodotti nel carrello, segnati in verde: "Nel carrello, in verde".',

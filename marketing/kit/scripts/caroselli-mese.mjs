@@ -3,10 +3,23 @@
 import { readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { root, schermoCrop, fmt, esc, tile, riga, ico, piede, mascotte, schermo, renderSlides, scrivi, DA_PUBBLICARE } from './caroselli-lib.mjs'
+import { root, schermoCrop, iphone, fmt, esc, tile, riga, ico, piede, mascotte, schermo, renderSlides, scrivi, DA_PUBBLICARE } from './caroselli-lib.mjs'
 
 // Piatti, idee e ingredienti: direttamente dall'app (src/features/inspiration/mesi.ts, Node >= 23.6 toglie i tipi da solo)
 const { MESI } = await import(pathToFileURL(path.join(root, 'src/features/inspiration/mesi.ts')).href)
+const { existsSync } = await import('node:fs')
+const ORIGINALI = path.join(process.env.PACCHETTO || '', '0-profilo/prove-illustrazioni/originali')
+/** Illustrazione del piatto come data URI: l'originale ad alta risoluzione se c'è, altrimenti la webp dell'app */
+// illustrazioni.ts e public/ricette arrivano con le ricette illustrate dell'app: servono solo ai mesi con illustrate: true
+async function illu(nome, w, h) {
+  const { slugPiatto } = await import(pathToFileURL(path.join(root, 'src/features/inspiration/illustrazioni.ts')).href)
+  const sharp = (await import('sharp')).default
+  const slug = slugPiatto(nome)
+  const orig = path.join(ORIGINALI, slug + '.png')
+  const file = existsSync(orig) ? orig : path.join(root, 'public/ricette', slug + '.webp')
+  const buf = await sharp(file).resize(w * 2, h * 2, { fit: 'cover', position: 'centre' }).jpeg({ quality: 92 }).toBuffer()
+  return 'data:image/jpeg;base64,' + buf.toString('base64')
+}
 const CATALOGO = JSON.parse(readFileSync(path.join(root, 'marketing/kit/scripts/dati/catalogo.json'), 'utf8'))
 
 const CONF = {
@@ -21,12 +34,12 @@ const CONF = {
   },
   C6: {
     cartella: '2026-12-01-C6-carosello-dicembre-nel-carrello', mese: 12, nome: 'dicembre',
-    titoli: ['Tortellini in *brodo*', 'Baccalà in *umido*', 'Cotechino con *lenticchie*', 'Insalata di *rinforzo*', 'Tiramisù al *panettone*'],
-    copertina: ['Tortellini', 'Baccalà', 'Cotechino', 'Cavolfiore', 'Panettone', 'Mascarpone'],
+    titoli: ['Tortellini in *brodo*', 'Baccalà in *umido*', 'Cotechino con *lenticchie*', 'Insalata di *rinforzo*', '*Tiramisù*'],
+    copertina: ['Tortellini', 'Baccalà', 'Cotechino', 'Cavolfiore', 'Savoiardi', 'Mascarpone'],
     frutta: null,
     verdura: ['Cavolfiore', 'Cavolo romanesco', 'Cavolo nero', 'Cavolini di Bruxelles', 'Radicchio', 'Finocchi', 'Porri', 'Zucca', 'Puntarelle', 'Cardi', 'Topinambur', 'Sedano rapa'],
     schermata: 'i05-ispirazioni-dicembre-comesifa.png',
-    layout: ['C', 'A', 'A', 'C', 'A'], sfondi: ['menta', 'crema', 'menta', 'crema', 'menta'],
+    layout: ['R', 'R', 'R', 'R', 'R'], sfondi: ['menta', 'crema', 'menta', 'crema', 'menta'], illustrate: true,
   },
 }
 
@@ -64,11 +77,21 @@ const CSS_MESE = `
 .fit2 .riga { padding:11px 0; font-size:35px }
 .fit2 .riga .ic svg { width:44px; height:44px }
 .fit2 .riga .spunta { width:32px; height:32px }
+.foto { position:absolute; border-radius:46px; border:12px solid #fffaf2; box-shadow:0 22px 50px rgba(58,44,33,.2); background:#fffaf2; overflow:hidden }
+.foto img { display:block; width:100%; height:100%; object-fit:cover }
+.cerchioPassi { position:absolute; width:210px; height:210px; border-radius:50%; background:var(--brick); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-weight:900; box-shadow:0 10px 0 rgba(58,44,33,.12); transform:rotate(-8deg) }
+.cerchioPassi b { font-family:var(--font-display); font-size:46px; line-height:1 }
+.cerchioPassi span { font-size:26px; line-height:1.15; margin-top:6px }
+.colR { position:absolute; left:80px; right:80px; display:flex; flex-direction:column; gap:14px }
+.colR > h1 { position:static; font-size:66px }
+.colR > p.t { position:static; font-size:36px; line-height:1.25 }
+.gridR { display:grid; gap:16px; --S:170px; margin-top:12px }
 .num { position:absolute; right:80px; font-family:var(--font-display); font-style:italic; font-weight:700; font-size:150px; line-height:1; color:var(--acc); opacity:.9 }
 `
 
-function slides(c) {
+async function slides(c) {
   const mese = MESI[c.mese - 1]
+  const IMG = c.illustrate ? await Promise.all(mese.piatti.map((p) => illu(p.nome, 600, 450))) : []
   const tot = 8
   const out = []
   // 1 copertina
@@ -76,13 +99,29 @@ function slides(c) {
     `<div class="macchia" style="width:900px;height:900px;right:-300px;bottom:-330px"></div>` +
     `<div class="etichetta" style="top:92px;color:var(--cream)">La rubrica del mese</div>` +
     `<h1 style="top:150px;font-size:124px;text-align:center">${fmt('Cosa mettere|nel *carrello*|a ' + c.nome)}</h1>` +
-    `<div class="grid3 cop" style="top:612px">${c.copertina.map((n) => tile(n)).join('')}</div>` +
-    `<div class="nota" style="top:1160px;width:560px;color:var(--cream);line-height:1.25">Salvalo: ti serve alla prossima spesa.<br>Scorri ${'→'}</div>` +
+    (c.illustrate
+      ? [[0, 'left:70px;top:600px;transform:rotate(-6deg)'], [4, 'left:560px;top:590px;transform:rotate(5deg)'], [2, 'left:290px;top:815px;transform:rotate(-2deg)']]
+          .map(([i, st]) => `<div class="foto" style="width:440px;height:330px;${st}"><img src="${IMG[i]}" alt=""></div>`).join('')
+      : `<div class="grid3 cop" style="top:612px">${c.copertina.map((n) => tile(n)).join('')}</div>`) +
+    `<div class="nota" style="top:1180px;right:auto;white-space:nowrap;font-size:35px;color:var(--cream);line-height:1.4">Salvalo: ti serve alla prossima spesa.<br>Scorri ${'→'}</div>` +
     mascotte('contenta', 'width:290px;left:710px;top:1120px') })
   // 2-6 piatti
   mese.piatti.forEach((p, i) => {
     const L = c.layout[i]
     const sfondo = c.sfondi[i]
+    if (L === 'R') {
+      // ricetta illustrata, come C10: illustrazione, passi e ingredienti da prendere
+      const n = p.ingredienti.length
+      const colonne = n <= 5 ? n : Math.ceil(n / 2)
+      out.push({ nome: 'piatto-' + (i + 1), sfondo, extraCss: CSS_MESE, body:
+        `<div class="etichetta" style="top:92px">Piatto ${i + 1} di 5</div><div class="num" style="top:46px;right:84px;font-size:84px">${i + 1}</div>` +
+        `<div class="foto" style="left:80px;top:150px;width:600px;height:450px;transform:rotate(${i % 2 ? 1.2 : -1.2}deg)"><img src="${IMG[i]}" alt="${esc(p.nome)}"></div>` +
+        `<div class="cerchioPassi" style="left:760px;top:280px"><b>${p.procedimento.length} passi</b><span>per 2 persone</span></div>` +
+        `<div class="colR" style="top:640px"><h1>${fmt(c.titoli[i])}</h1><p class="t">${esc(p.idea)}</p>` +
+        `<div class="gridR" style="grid-template-columns:repeat(${colonne},170px)">${p.ingredienti.map((x) => tile(x)).join('')}</div></div>` +
+        piede(i + 2, tot) })
+      return
+    }
     let b = `<div class="etichetta" style="top:92px">Piatto ${i + 1} di 5</div>`
     b += `<div class="num" style="top:60px">${i + 1}</div>`
     if (L === 'A') b += `<div class="macchia" style="width:760px;height:760px;right:-260px;top:-300px"></div>`
@@ -115,7 +154,7 @@ function slides(c) {
     `<p class="t" style="top:400px;right:600px;font-size:42px;color:var(--ink)">Un tocco e gli ingredienti sono in lista.</p>` +
     `<div class="pill" style="left:80px;top:700px;background:var(--brick);color:#fff">Link nella bio</div>` +
     mascotte('contenta', 'width:340px;left:80px;top:840px') +
-    schermoCrop(c.schermata, { left: 510, top: 190, width: 520, da: 0.125, a: 0.97 }) +
+    iphone(c.schermata, { left: 560, top: 175, width: 450 }) +
     piede(8, tot, { destra: '' }) })
   return out
 }
@@ -149,7 +188,7 @@ Link nella bio 💚
     quando: "Martedì 1 dicembre 2026 alle 12:30 (piano d'inverno, settimana 5). Carosello 8 slide, formato 4:5: tocca l'icona del formato prima di Seleziona più. Fratello di C1: la rubrica del mese.",
     didascalia: `Cosa mettere nel carrello a dicembre 🎄
 
-Cinque piatti delle feste, con gli ingredienti già pronti come lista della spesa: tortellini in brodo, baccalà in umido, cotechino con lenticchie, insalata di rinforzo, tiramisù al panettone. In fondo, la frutta e la verdura di dicembre.
+Cinque piatti delle feste, ognuno con la sua illustrazione e gli ingredienti da prendere: tortellini in brodo, baccalà in umido, cotechino con lenticchie, insalata di rinforzo, tiramisù. In fondo, la frutta e la verdura di dicembre.
 
 Nell'app, in "Ispirazioni", ogni piatto ha anche "Come si fa": il procedimento passo passo, con le dosi per 2 persone. Un tocco e gli ingredienti sono in lista.
 
@@ -159,21 +198,21 @@ Link nella bio 💚
 
 #frigolo #listadellaspesa #dicembre #natale #cenone #cucinaitaliana #spesaintelligente #ricettedinatale`,
     alt: [
-      'Copertina arancione: "Cosa mettere nel carrello a dicembre", con sei tessere di prodotti (tortellini, baccalà, cotechino, cavolfiore, panettone, mascarpone) e il frigorifero Frigolo contento.',
-      'Tortellini in brodo: sette tessere dei prodotti da comprare (tortellini, carne per brodo, gallina, carote, sedano, cipolle, Parmigiano Reggiano).',
-      'Baccalà in umido: una lista della spesa con baccalà, polpa di pomodoro, cipolle, olive, capperi, farina 00, prezzemolo e olio extravergine.',
-      'Cotechino con lenticchie: lista con nove ingredienti (cotechino, lenticchie, carote, sedano, cipolle, alloro, rosmarino, brodo vegetale, olio extravergine).',
-      'Insalata di rinforzo: sette tessere dei prodotti da comprare (cavolfiore, giardiniera, olive, acciughe sott\'olio, capperi, aceto, olio extravergine).',
-      'Tiramisù al panettone: lista con panettone, mascarpone, uova, zucchero, caffè macinato e cacao amaro.',
+      'Copertina arancione: "Cosa mettere nel carrello a dicembre", con tre illustrazioni di piatti in stile adesivo (tortellini in brodo, tiramisù, cotechino con lenticchie) leggermente ruotate e il frigorifero Frigolo contento.',
+      'Tortellini in brodo: illustrazione del piatto, "4 passi, per 2 persone", e gli otto ingredienti da prendere con la loro icona (tortellini, carne per brodo, gallina, carote, sedano, cipolle, chiodi di garofano, Parmigiano Reggiano).',
+      'Baccalà in umido: illustrazione del piatto, "4 passi, per 2 persone", e gli otto ingredienti da prendere con la loro icona (baccalà, polpa di pomodoro, cipolle, olive, capperi, farina 00, origano, olio extravergine).',
+      'Cotechino con lenticchie: illustrazione del piatto, "4 passi, per 2 persone", e i nove ingredienti da prendere con la loro icona (cotechino, lenticchie, carote, sedano, cipolle, alloro, rosmarino, brodo vegetale, olio extravergine).',
+      'Insalata di rinforzo: illustrazione del piatto, "4 passi, per 2 persone", e i sette ingredienti da prendere con la loro icona (cavolfiore, giardiniera, olive, acciughe sott\'olio, capperi, aceto, olio extravergine).',
+      'Tiramisù: illustrazione del dolce, "5 passi, per 2 persone", e i sei ingredienti da prendere con la loro icona (savoiardi, mascarpone, uova, zucchero, caffè macinato, cacao amaro).',
       'Frutta e verdura di dicembre dal catalogo dell\'app, in tante piccole etichette con la loro icona.',
-      'La pagina Ispirazioni dell\'app con il piatto Tortellini in brodo e il procedimento "Come si fa" aperto, con le dosi per 2 persone; accanto la scritta "Ogni mese, nell\'app" e Frigolo contento.',
+      'La pagina Ispirazioni dell\'app con il piatto Tortellini in brodo, la sua illustrazione, gli otto ingredienti e il procedimento "Come si fa" aperto, con le dosi per 2 persone; accanto la scritta "Ogni mese, nell\'app" e Frigolo contento.',
     ],
   },
 }
 const quali = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CONF)
 for (const k of quali) {
   const c = CONF[k]
-  const files = await renderSlides(c.cartella, slides(c))
+  const files = await renderSlides(c.cartella, await slides(c))
   console.log(k, files.length)
   const t = TESTI[k]
   scrivi(c.cartella, 'didascalia.txt', t.didascalia)

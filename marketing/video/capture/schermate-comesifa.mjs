@@ -1,4 +1,4 @@
-// Schermate di Ispirazioni con "Come si fa" aperto (app 2.4.0), per i caroselli C1 e C6. Sola lettura: non tocca i dati.
+// Schermate di Ispirazioni con "Come si fa" aperto (app 2.6), per i caroselli C1 e C6. Sola lettura: non tocca i dati.
 // Uso: BASE=http://127.0.0.1:5180 node schermate-comesifa.mjs  (serve .state-giulia.json, creato da lib.login)
 import path from 'node:path'
 import { newCtx, BASE, close, here } from './lib.mjs'
@@ -19,7 +19,14 @@ for (const [mese, nome, piatto] of [
   await sleep(1800)
   const y = await page.evaluate((t) => { const h = [...document.querySelectorAll('h1,h2,h3')].find((e) => e.textContent.trim().startsWith(t)); return h ? h.getBoundingClientRect().top + scrollY : null }, piatto)
   await scrollTo(page, y - 125, 500)
-  await page.getByRole('button', { name: new RegExp('Come si fa.*' + piatto) }).first().tap()
+  // dalla 2.6 il procedimento si apre con "Leggi tutti i N passi", nella scheda del piatto: il primo pulsante sotto il suo titolo
+  await page.evaluate((t) => {
+    const h = [...document.querySelectorAll('h1,h2,h3')].find((e) => e.textContent.trim().startsWith(t))
+    const top = h.getBoundingClientRect().top
+    const btn = [...document.querySelectorAll('button')].find((e) => /^Leggi tutti i \d+ passi/.test(e.textContent.trim()) && e.getBoundingClientRect().top > top)
+    btn.setAttribute('data-cattura', '1')
+  }, piatto)
+  await page.locator('[data-cattura="1"]').tap()
   await sleep(1200)
   await (await compose(await page.screenshot({ type: 'png' }), '#f8eef0')).toFile(path.join(OUT, nome + '.png'))
   console.log(nome)

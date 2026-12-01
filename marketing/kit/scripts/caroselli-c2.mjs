@@ -1,6 +1,6 @@
 // C2, carosello "Il cenone si organizza in una lista" (condivisione). Schermate vere: marketing/screenshot/c2-*.png
 //   (si rifanno con marketing/video/capture/schermate-inverno.mjs)    node marketing/kit/scripts/caroselli-c2.mjs
-import { fmt, esc, piede, mascotte, schermoCrop, pubblica } from './caroselli-lib.mjs'
+import { fmt, esc, piede, mascotte, pubblica, iphone } from './caroselli-lib.mjs'
 
 const CSS = `
 .stelle { position:absolute; color:var(--spark); font-size:54px; line-height:1 }
@@ -24,19 +24,19 @@ const stelle = (...p) => p.map(([x, y, s = 54]) => `<span class="stelle" style="
 const tot = 7
 const passo = (n, sfondo, titolo, testo, schermo, lato, extra = '') => {
   const leftText = lato === 'dx'
-  const w = 540
+  const w = 470
   return { nome: 'passo-' + n, sfondo, extraCss: CSS, body:
     `<div class="passo-n"><span>${n}</span>passo ${n} di 5</div>` +
     `<div class="col2" style="top:230px;${leftText ? 'left:80px' : 'left:620px'}"><h1 style="font-size:${titolo.length > 22 ? 56 : 66}px">${fmt(titolo)}</h1><p class="t" style="font-size:38px;margin-top:26px">${esc(testo)}</p>${extra}</div>` +
-    schermoCrop(schermo.file, { left: leftText ? 480 : 40, top: schermo.top ?? 170, width: w, da: schermo.da, a: schermo.a }) +
+    iphone(schermo.file, { left: leftText ? 520 : 90, top: 205, width: w }) +
     stelle(...(schermo.stelle || [])) + piede(n + 1, tot, { destra: leftText ? '' : `${n + 1}/${tot}` }) }
 }
 const slides = [
   { nome: 'copertina', sfondo: 'arancio', extraCss: CSS, body:
     `<div class="etichetta" style="top:92px;color:var(--cream)">Natale in due, tre, cinque</div>` +
     `<h1 style="top:150px;font-size:118px;text-align:left;right:120px">${fmt('Il *cenone* si organizza in una lista')}</h1>` +
-    schermoCrop('c2-3-lista-cenone.png', { left: 90, top: 760, width: 520, da: 0.05, a: 0.82, rot: -3 }) +
-    mascotte('contenta', 'width:340px;left:690px;top:960px') + stelle([720, 800, 70], [900, 700, 46], [960, 880, 40], [640, 1110, 42]) +
+    iphone('c2-3-lista-cenone.png', { left: 100, top: 720, width: 500, rot: -4 }) +
+    mascotte('contenta', 'width:340px;left:690px;top:960px') + stelle([1000, 780, 56], [900, 700, 46], [960, 880, 40], [640, 1110, 42]) +
     `<div style="position:absolute;left:640px;top:770px;width:360px;font-weight:900;font-size:36px;color:var(--cream);line-height:1.25">5 passi.<br>Scorri ${'→'}</div>` },
   { nome: 'passo-1', sfondo: 'crema', extraCss: CSS, body:
     `<div class="passo-n"><span>1</span>passo 1 di 5</div>` +
@@ -44,11 +44,11 @@ const slides = [
     `<p class="t" style="top:520px">Una per la casa di tutti i giorni, una per le feste. Ognuno ne ha due.</p>` +
     `<div class="disegno" style="top:740px"><div class="pillola">Casa <span class="v">⌄</span></div><div class="freccia">↓</div><div class="bottone">+ Nuova lista</div></div>` +
     mascotte('pensierosa', 'width:300px;left:700px;top:880px') + stelle([640, 760, 60], [980, 790, 44]) + piede(2, tot) },
-  passo(2, 'menta', 'Chiamala *Cenone*', 'Il nome lo scegli tu: Natale, Capodanno, Pranzo dai nonni.', { file: 'c2-1-nuova-lista.png', da: 0.45, a: 0.95, top: 330, stelle: [[480, 250, 50], [60, 190, 40]] }, 'dx'),
-  passo(3, 'crema', 'Manda il *link*', 'Un tocco su "Manda l\'invito" e chi lo riceve entra. Fino a 5 persone.', { file: 'c2-2-invito.png', da: 0.12, a: 0.75, top: 270, stelle: [[500, 190, 52]] }, 'sx'),
+  passo(2, 'menta', 'Chiamala *Cenone*', 'Il nome lo scegli tu: Natale, Capodanno, Pranzo dai nonni.', { file: 'c2-1-nuova-lista.png', da: 0.45, a: 0.95, top: 330, stelle: [[440, 235, 46], [60, 190, 40]] }, 'dx'),
+  passo(3, 'crema', 'Manda il *link*', 'Un tocco su "Manda l\'invito" e chi lo riceve entra. Fino a 5 persone.', { file: 'c2-2-invito.png', da: 0.12, a: 0.75, top: 270, stelle: [[585, 165, 46]] }, 'sx'),
   passo(4, 'inchiostro', 'Ognuno aggiunge quello che *porta*', 'Ognuno dal suo telefono, e la lista si aggiorna per tutti.', { file: 'c2-3-lista-cenone.png', da: 0.04, a: 0.88, top: 200 }, 'dx',
     `<div style="margin-top:36px">${[['Lele', 'tortellini', '#c2902f'], ['Luca', 'baccalà', '#db6a2e'], ['Marta', 'panettone', '#7e7530']].map(([n, c, col]) => `<div class="persona" style="color:var(--cream)"><i style="background:${col}">${n[0]}</i><span>${n}<small style="color:var(--sand)">porta il ${c}</small></span></div>`).join('')}</div>`),
-  passo(5, 'menta', 'Al supermercato si *segna*', 'Un tocco su quello che finisce nel carrello. Gli altri lo vedono subito.', { file: 'c2-4-carrello.png', da: 0.13, a: 0.88, top: 270, stelle: [[500, 190, 52]] }, 'sx'),
+  passo(5, 'menta', 'Al supermercato si *segna*', 'Un tocco su quello che finisce nel carrello. Gli altri lo vedono subito.', { file: 'c2-4-carrello.png', da: 0.13, a: 0.88, top: 270, stelle: [[585, 165, 46]] }, 'sx'),
   { nome: 'chiusura', sfondo: 'arancio', extraCss: CSS, body:
     `<div class="macchia" style="width:900px;height:900px;left:-300px;bottom:-400px"></div>` +
     `<h1 style="top:190px;font-size:124px;text-align:center">${fmt('Una lista,|tutti a *bordo*')}</h1>` +

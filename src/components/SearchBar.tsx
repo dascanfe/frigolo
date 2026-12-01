@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react'
 import { useRef } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, RefObject } from 'react'
 
 interface SearchBarProps {
   value: string
@@ -8,6 +8,8 @@ interface SearchBarProps {
   /** Invio da tastiera */
   onSubmit?: () => void
   placeholder?: string
+  /** Ref dell'input, per rimettere il focus dopo un'aggiunta */
+  inputRef?: RefObject<HTMLInputElement | null>
 }
 
 /** Input di ricerca sticky con icona, pulsante per svuotare e invio */
@@ -16,8 +18,10 @@ export function SearchBar({
   onChange,
   onSubmit,
   placeholder = 'Cerca o aggiungi un prodotto',
+  inputRef: externalRef,
 }: SearchBarProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
+  const ownRef = useRef<HTMLInputElement>(null)
+  const inputRef = externalRef ?? ownRef
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -41,7 +45,7 @@ export function SearchBar({
           ref={inputRef}
           type="search"
           inputMode="search"
-          enterKeyHint="done"
+          enterKeyHint="enter"
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="sentences"

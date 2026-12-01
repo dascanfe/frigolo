@@ -77,7 +77,7 @@ if (vuole('temi')) {
 }
 // pulizie solo sulle liste demo (id d1000000-...), mai sulle liste vere
 const DEMO = `e.household_id::text like 'd1000000-%'`
-const clean = () => sql(`delete from public.list_entries e using public.items i where i.id=e.item_id and ${DEMO} and i.name in ('Albicocche','Arance','Banane','Ananas')`)
+const clean = () => sql(`delete from public.list_entries e using public.items i where i.id=e.item_id and ${DEMO} and i.name in ('Albicocche','Arance','Banane','Ananas','Mandarini')`)
 if (vuole('storie')) {
   {
     const p = await open('giulia', '/catalogo')
@@ -88,8 +88,9 @@ if (vuole('storie')) {
     await close1(p); clean()
   }
   {
+    // frutta d'inverno: le grafiche escono a dicembre
     const pg = await open('giulia', '/catalogo')
-    await btn(pg, /^Ananas/).tap()
+    await btn(pg, /^Mandarini/).tap()
     await sleep(1200)
     const pl = await open('lele', '/')
     await snap(pl, 'h02-lista-lele')
