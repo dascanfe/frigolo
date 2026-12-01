@@ -211,3 +211,19 @@ fa quello per cui esiste (una lista usata in compagnia). Per misurarla basta inc
   dei dati (`export_my_data`).
 - Il cruscotto riceve solo aggregati; nessuna email nel repo (gli amministratori stanno in una
   tabella riempita a mano).
+
+## Nel cruscotto unico delle statistiche
+
+Da dicembre 2026 le metriche si guardano nel cruscotto unico di dascanfe.com
+(repo `dascanfe/dashboard-analytics`, `docs/app.md`), con lo stesso accesso del
+portfolio. Ogni ora il progetto delle statistiche chiama `metrics_export(segreto)`
+(migration `0035_metrics_export.sql`) e ne tiene una copia: i cinque periodi (oggi, 7 giorni,
+30 giorni, anno in corso, dal lancio del 18 ottobre 2026), gli errori degli ultimi 30
+giorni, lo spazio occupato e l'elenco degli account con email e date. Gli
+account in `metrics.excluded` restano fuori da tutto.
+
+Il segreto sta in chiaro solo nel Vault del progetto delle statistiche
+(`app_frigolo_segreto`); qui ne sta solo l'hash, in `metrics.export_chiave`. Senza
+quella riga `metrics_export` risponde sempre "non autorizzato".
+
+La copia oraria della 0025 (`metrics.push_snapshot` verso `frigolo_app_ingest`) e il cruscotto in `landing/statistiche/` restano come sono: si possono spegnere quando il cruscotto unico è in uso. Le visite alla landing il cruscotto unico le legge dal vivo con `frigolo_landing()`.
