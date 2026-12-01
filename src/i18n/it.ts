@@ -253,6 +253,8 @@ export const it = {
     ingredients: 'Ingredienti',
     hint: 'Tocca un prodotto per metterlo in lista, toccalo ancora per toglierlo.',
     howTo: 'Come si fa',
+    howToMore: (n: number) => `Leggi tutti i ${n} passi`,
+    howToLess: 'Chiudi il procedimento',
     servings: 'Dosi indicative per 2 persone',
   },
   season: {
