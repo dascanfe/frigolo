@@ -71,6 +71,7 @@ export const ILLUSTRAZIONI: ReadonlySet<string> = new Set([
   'spaghetti-alle-zucchine',
   'spaghetti-con-i-pomodorini-freschi',
   'spezzatino-con-patate',
+  'tiramisu',
   'torta-all-arancia',
   'tortellini-in-brodo',
   'verza-e-salsiccia',
@@ -83,7 +84,7 @@ export const ILLUSTRAZIONI: ReadonlySet<string> = new Set([
  * Piatti nuovi che aspettano ancora il disegno: per ora si vedono senza.
  * Quando arriva l'illustrazione, il piatto passa da qui a ILLUSTRAZIONI.
  */
-export const SENZA_ILLUSTRAZIONE: ReadonlySet<string> = new Set(['tiramisu'])
+export const SENZA_ILLUSTRAZIONE: ReadonlySet<string> = new Set<string>()
 
 /** Indirizzo dell'illustrazione del piatto, o null se non c'è ancora */
 export function illustrazioneDelPiatto(nome: string): string | null {
