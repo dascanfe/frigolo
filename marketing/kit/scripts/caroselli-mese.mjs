@@ -77,7 +77,7 @@ function slides(c) {
     `<div class="etichetta" style="top:92px;color:var(--cream)">La rubrica del mese</div>` +
     `<h1 style="top:150px;font-size:124px;text-align:center">${fmt('Cosa mettere|nel *carrello*|a ' + c.nome)}</h1>` +
     `<div class="grid3 cop" style="top:612px">${c.copertina.map((n) => tile(n)).join('')}</div>` +
-    `<div class="nota" style="top:1160px;width:560px;color:var(--cream);line-height:1.25">Salvalo: ti serve alla prossima spesa.<br>Scorri ${'→'}</div>` +
+    `<div class="nota" style="top:1180px;right:auto;white-space:nowrap;font-size:35px;color:var(--cream);line-height:1.4">Salvalo: ti serve alla prossima spesa.<br>Scorri ${'→'}</div>` +
     mascotte('contenta', 'width:290px;left:710px;top:1120px') })
   // 2-6 piatti
   mese.piatti.forEach((p, i) => {
