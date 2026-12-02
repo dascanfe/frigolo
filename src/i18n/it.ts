@@ -278,6 +278,7 @@ export const it = {
     recentHint: 'Quello che hai preso nelle ultime 3 spese: un tocco per rimetterlo in lista.',
     all: 'Tutti',
     filterByStore: 'Filtra per supermercato',
+    anywhere: 'Ovunque',
   },
   trip: {
     title: 'Spesa finita 🥳',

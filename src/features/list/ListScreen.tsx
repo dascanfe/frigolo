@@ -3,6 +3,7 @@ import {
   ChevronRight,
   History,
   LayoutGrid,
+  MapPin,
   Pointer,
   SearchX,
   Settings,
@@ -37,6 +38,7 @@ import { toast } from '@/lib/toast'
 import type { Item, ListEntryWithItem } from '@/types/domain'
 import { CompleteTripButton } from './CompleteTripButton'
 import { EntrySheet } from './EntrySheet'
+import { groupByStore } from './groupByStore'
 import type { EntrySheetTarget } from './EntrySheet'
 import { ShareNudge } from './ShareNudge'
 import { useList } from './useList'
@@ -91,6 +93,9 @@ export function ListScreen() {
     ? list.todo.filter((e) => e.store === activeStore || e.store === null)
     : list.todo
   const cart = list.cart
+  // appena un prodotto ha un supermercato, la lista si divide per supermercato
+  // ("Ovunque" in fondo); senza supermercati resta una griglia sola
+  const todoGroups = storesInList.length > 0 ? groupByStore(todo) : null
 
   /** Prodotti delle ultime 3 spese chiuse, non già in lista: un tocco per rimetterli */
   const recentItems = useMemo(() => {
@@ -183,6 +188,28 @@ export function ListScreen() {
     } else if (search.canCreate) {
       setCreateRequest({ name: query })
     }
+  }
+
+  /** Tessera di un prodotto da comprare; nei gruppi per supermercato il nome del supermercato è già nel titolo */
+  function todoTile(entry: ListEntryWithItem, showStore: boolean) {
+    return (
+      <ProductTile
+        key={entry.id}
+        name={entry.item.name}
+        icon={entry.item.icon}
+        state="active"
+        quantity={badgeQuantity(entry.quantity, entry.unit, entry.item.default_unit)}
+        unit={entry.unit}
+        store={showStore ? entry.store : null}
+        note={entry.note}
+        flipId={entry.id}
+        onTap={() => {
+          captureFlip(entry.id, 'cart')
+          mutations.setStatus(entry.id, 'cart')
+        }}
+        onLongPress={() => setSheetTarget({ item: entry.item, category: entry.category, entry })}
+      />
+    )
   }
 
   return (
@@ -403,28 +430,31 @@ export function ListScreen() {
             <p className="px-4 pb-2 text-sm text-secondary">
               {activeStore ? t.list.nothingElseAt(activeStore) : t.list.allTaken}
             </p>
+          ) : todoGroups ? (
+            todoGroups.map((group) => {
+              const nome = group.store ?? t.list.anywhere
+              return (
+                <section key={group.store ?? ''} className="pb-3" aria-label={nome}>
+                  <h3 className="flex items-center gap-1.5 px-4 pb-2 text-xs font-bold tracking-[0.08em] text-secondary uppercase">
+                    {group.store ? (
+                      <Store size={14} strokeWidth={2.25} aria-hidden="true" />
+                    ) : (
+                      <MapPin size={14} strokeWidth={2.25} aria-hidden="true" />
+                    )}
+                    {nome}
+                    <span className="font-normal normal-case tracking-normal">
+                      · {group.entries.length}
+                    </span>
+                  </h3>
+                  <ProductGrid label={`${t.list.toBuy}: ${nome}`}>
+                    {group.entries.map((entry) => todoTile(entry, false))}
+                  </ProductGrid>
+                </section>
+              )
+            })
           ) : (
             <ProductGrid label={t.list.toBuy}>
-              {todo.map((entry) => (
-                <ProductTile
-                  key={entry.id}
-                  name={entry.item.name}
-                  icon={entry.item.icon}
-                  state="active"
-                  quantity={badgeQuantity(entry.quantity, entry.unit, entry.item.default_unit)}
-                  unit={entry.unit}
-                  store={entry.store}
-                  note={entry.note}
-                  flipId={entry.id}
-                  onTap={() => {
-                    captureFlip(entry.id, 'cart')
-                    mutations.setStatus(entry.id, 'cart')
-                  }}
-                  onLongPress={() =>
-                    setSheetTarget({ item: entry.item, category: entry.category, entry })
-                  }
-                />
-              ))}
+              {todo.map((entry) => todoTile(entry, true))}
             </ProductGrid>
           )}
 
