@@ -37,6 +37,8 @@ import { badgeQuantity, capitalizeFirst, pluralize } from '@/lib/format'
 import { toast } from '@/lib/toast'
 import type { Item, ListEntryWithItem } from '@/types/domain'
 import { CompleteTripButton } from './CompleteTripButton'
+import { SelectionBar } from './SelectionBar'
+import { StoreBulkSheet } from './StoreBulkSheet'
 import { EntrySheet } from './EntrySheet'
 import { groupByStore } from './groupByStore'
 import type { EntrySheetTarget } from './EntrySheet'
@@ -64,6 +66,9 @@ export function ListScreen() {
   // prodotti che volano nel carrello e vicine che scivolano
   useFlipPlay()
   const [sheetTarget, setSheetTarget] = useState<EntrySheetTarget | null>(null)
+  /** Selezione multipla dei prodotti da comprare (null = non si sta selezionando) */
+  const [selection, setSelection] = useState<Set<string> | null>(null)
+  const [storeSheetOpen, setStoreSheetOpen] = useState(false)
   const [query, setQuery] = useState('')
   const searchInputRef = useRef<HTMLInputElement>(null)
   const [createRequest, setCreateRequest] = useState<CreateItemRequest | null>(null)
@@ -190,6 +195,47 @@ export function ListScreen() {
     }
   }
 
+  // selezione multipla: solo i prodotti ancora da comprare (un altro può averli
+  // presi nel frattempo) e mai durante la ricerca
+  const selecting = selection !== null && !searching
+  const selectedEntries = selecting ? list.todo.filter((e) => selection.has(e.id)) : []
+  const selectedStores = new Set(selectedEntries.map((e) => e.store))
+  const commonSelectedStore =
+    selectedStores.size === 1 ? (selectedEntries[0]?.store ?? null) : undefined
+
+  function toggleSelected(entryId: string) {
+    setSelection((current) => {
+      const next = new Set(current)
+      if (next.has(entryId)) next.delete(entryId)
+      else next.add(entryId)
+      return next.size > 0 ? next : null
+    })
+  }
+
+  function endSelection() {
+    setSelection(null)
+    setStoreSheetOpen(false)
+  }
+
+  /** Assegna il supermercato a tutti i prodotti selezionati */
+  function applyStore(store: string | null) {
+    for (const entry of selectedEntries) {
+      if (entry.store !== store) mutations.update(entry.id, { store })
+    }
+    const count = pluralize(selectedEntries.length, 'prodotto', 'prodotti')
+    toast(store ? t.list.movedTo(count, store) : t.list.movedAnywhere(count), 'success')
+    endSelection()
+  }
+
+  useEffect(() => {
+    if (!selecting) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelection(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selecting])
+
   /** Tessera di un prodotto da comprare; nei gruppi per supermercato il nome del supermercato è già nel titolo */
   function todoTile(entry: ListEntryWithItem, showStore: boolean) {
     return (
@@ -203,11 +249,19 @@ export function ListScreen() {
         store={showStore ? entry.store : null}
         note={entry.note}
         flipId={entry.id}
+        selected={selecting ? selection.has(entry.id) : undefined}
         onTap={() => {
+          if (selecting) {
+            toggleSelected(entry.id)
+            return
+          }
           captureFlip(entry.id, 'cart')
           mutations.setStatus(entry.id, 'cart')
         }}
-        onLongPress={() => setSheetTarget({ item: entry.item, category: entry.category, entry })}
+        // tenere premuto avvia la selezione multipla (o aggiunge/toglie se è già avviata)
+        onLongPress={() =>
+          selecting ? toggleSelected(entry.id) : setSelection(new Set([entry.id]))
+        }
       />
     )
   }
@@ -426,6 +480,9 @@ export function ListScreen() {
               </Link>
             }
           />
+          {selecting && (
+            <p className="-mt-2 px-4 pb-3 text-sm text-secondary">{t.list.selectHint}</p>
+          )}
           {todo.length === 0 ? (
             <p className="px-4 pb-2 text-sm text-secondary">
               {activeStore ? t.list.nothingElseAt(activeStore) : t.list.allTaken}
@@ -565,10 +622,34 @@ export function ListScreen() {
           setQuery('')
         }}
       />
-      <CompleteTripButton
-        cart={list.cart}
-        todoCount={list.todoCount}
-        suggestedStore={activeStore}
+      {selecting ? (
+        <SelectionBar
+          count={selectedEntries.length}
+          onCancel={endSelection}
+          onWhere={() => setStoreSheetOpen(true)}
+          onEdit={
+            selectedEntries.length === 1 && selectedEntries[0]
+              ? () => {
+                  const entry = selectedEntries[0]
+                  if (entry) setSheetTarget({ item: entry.item, category: entry.category, entry })
+                  endSelection()
+                }
+              : undefined
+          }
+        />
+      ) : (
+        <CompleteTripButton
+          cart={list.cart}
+          todoCount={list.todoCount}
+          suggestedStore={activeStore}
+        />
+      )}
+      <StoreBulkSheet
+        open={selecting && storeSheetOpen}
+        count={selectedEntries.length}
+        current={commonSelectedStore}
+        onChoose={applyStore}
+        onClose={() => setStoreSheetOpen(false)}
       />
       <ListSwitcherSheet open={switcherOpen} onClose={() => setSwitcherOpen(false)} />
     </main>
