@@ -234,6 +234,44 @@
     text-decoration-thickness: 1.5px;
   }
 
+  /* --- selezione multipla: le non scelte si fanno da parte, le scelte hanno
+     un bordo spesso e la spunta in alto a sinistra (mai il solo colore) --- */
+  .tile--selecting {
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      opacity var(--dur-fill) var(--ease-organic),
+      box-shadow var(--dur-fill) var(--ease-organic);
+  }
+
+  .tile--selecting:not(.tile--selected) {
+    opacity: 0.55;
+  }
+
+  .tile--selected {
+    box-shadow:
+      0 0 0 3px var(--bg-app),
+      0 0 0 6px var(--text-primary);
+  }
+
+  .tile__select {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+  }
+
+  .tile--selected .tile__select {
+    border-color: var(--text-primary);
+    background-color: var(--text-primary);
+    color: var(--bg-app);
+  }
+
   /* --- badge in alto a destra: quantità, spunta o suggerimento --- */
   .tile__badge {
     position: absolute;

@@ -26,6 +26,11 @@ interface ProductTileProps {
   disabled?: boolean
   /** Identità per le animazioni di spostamento (vedi lib/flip) */
   flipId?: string
+  /**
+   * Selezione multipla: undefined fuori dalla selezione, true/false mentre si
+   * scelgono i prodotti (il tocco seleziona invece di spostare)
+   */
+  selected?: boolean
 }
 
 const STATE_LABEL: Record<TileState, string> = {
@@ -52,6 +57,7 @@ export function ProductTile({
   onLongPress,
   disabled = false,
   flipId,
+  selected,
 }: ProductTileProps) {
   const handlers = useLongPress({ onTap, onLongPress, disabled })
 
@@ -62,15 +68,17 @@ export function ProductTile({
   if (quantityText) ariaParts.push(quantityText)
   if (note) ariaParts.push(`nota: ${note}`)
   if (store) ariaParts.push(`da ${store}`)
-  ariaParts.push(STATE_LABEL[state])
+  if (selected === undefined) ariaParts.push(STATE_LABEL[state])
+  else ariaParts.push(selected ? 'selezionato' : 'tocca per selezionarlo')
   if (state === 'idle' && hint) ariaParts.push(HINT_LABEL[hint])
-  if (onLongPress) ariaParts.push('tieni premuto per le opzioni')
+  if (onLongPress && selected === undefined) ariaParts.push('tieni premuto per le opzioni')
 
   return (
     <button
       type="button"
-      className={`tile tile--${state}`}
+      className={`tile tile--${state}${selected === undefined ? '' : selected ? ' tile--selecting tile--selected' : ' tile--selecting'}`}
       data-state={state}
+      aria-pressed={selected}
       data-flip-id={flipId}
       aria-label={ariaParts.join(', ')}
       disabled={disabled}
@@ -82,6 +90,12 @@ export function ProductTile({
       {store && <span className="tile__store">{store}</span>}
 
       {quantityText && <span className="tile__badge">{quantityText}</span>}
+
+      {selected !== undefined && (
+        <span className="tile__select" aria-hidden="true">
+          {selected && <Check size={13} strokeWidth={3.5} />}
+        </span>
+      )}
 
       {state === 'done' && (
         <span className="tile__badge">
