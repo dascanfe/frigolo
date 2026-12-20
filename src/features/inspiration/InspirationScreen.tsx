@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductTile } from '@/components/ProductTile'
@@ -10,12 +10,23 @@ import { useList } from '@/features/list/useList'
 import { useListMutations } from '@/features/list/useToggleItem'
 import { it as t } from '@/i18n/it'
 import type { Item, ListEntryWithItem } from '@/types/domain'
+import { slugPiatto } from './illustrazioni'
 import { MESI } from './mesi'
 import { RecipePhoto } from './RecipePhoto'
 import { RecipeSteps } from './RecipeSteps'
 
-/** Idee mostrate subito: le altre si aprono con un pulsante, per non fare una pagina lunghissima */
-const IDEE_SUBITO = 5
+/** Id della scheda del piatto, per l'indice in cima */
+function idPiatto(nome: string) {
+  return `piatto-${slugPiatto(nome)}`
+}
+
+/** Porta alla scheda del piatto (senza animazione per chi riduce il movimento) */
+function vaiAlPiatto(nome: string) {
+  const riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document
+    .getElementById(idPiatto(nome))
+    ?.scrollIntoView({ behavior: riduci ? 'auto' : 'smooth', block: 'start' })
+}
 
 function tileState(entry: ListEntryWithItem | undefined): TileState {
   if (!entry) return 'idle'
@@ -34,9 +45,6 @@ export function InspirationScreen() {
   const mutations = useListMutations()
   const month = currentMonth()
   const contenuto = MESI[month - 1] ?? MESI[0]!
-  const [tutteLeIdee, setTutteLeIdee] = useState(false)
-  const altreIdee = contenuto.piatti.length - IDEE_SUBITO
-  const piatti = tutteLeIdee ? contenuto.piatti : contenuto.piatti.slice(0, IDEE_SUBITO)
 
   const stagione = useMemo(
     () => ({
@@ -97,6 +105,25 @@ export function InspirationScreen() {
         }
       />
 
+      <nav aria-label={t.inspiration.index(contenuto.nome.toLowerCase())} className="px-4 pt-5">
+        <h2 className="pb-2 text-xs font-bold uppercase tracking-[0.08em] text-secondary">
+          {t.inspiration.index(contenuto.nome.toLowerCase())}
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {contenuto.piatti.map((piatto) => (
+            <li key={piatto.nome}>
+              <button
+                type="button"
+                className="min-h-10 rounded-full bg-accent/10 px-3 text-sm font-bold text-accent active:bg-accent/20"
+                onClick={() => vaiAlPiatto(piatto.nome)}
+              >
+                {piatto.nome}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {catalog.isPending ? (
         <p className="px-4 pt-6 text-sm text-secondary">{t.inspiration.loading}</p>
       ) : (
@@ -120,12 +147,12 @@ export function InspirationScreen() {
           <div className="mt-6">
             <SectionHeader title={t.inspiration.ideas} />
           </div>
-          {piatti.map((piatto) => {
+          {contenuto.piatti.map((piatto) => {
             const ingredienti = piatto.ingredienti
               .map((nome) => byName.get(nome.toLowerCase()))
               .filter((item): item is Item => Boolean(item))
             return (
-              <section key={piatto.nome} className="mb-9">
+              <section key={piatto.nome} id={idPiatto(piatto.nome)} className="mb-9 scroll-mt-16">
                 <RecipePhoto nome={piatto.nome} />
                 <h3 className="px-4 font-display text-lg font-bold leading-tight text-primary">
                   {piatto.nome}
@@ -138,17 +165,6 @@ export function InspirationScreen() {
               </section>
             )
           })}
-          {!tutteLeIdee && altreIdee > 0 && (
-            <div className="px-4">
-              <button
-                type="button"
-                className="flex min-h-11 w-full items-center justify-center rounded-full bg-accent/10 px-4 text-sm font-black text-accent active:bg-accent/20"
-                onClick={() => setTutteLeIdee(true)}
-              >
-                {t.inspiration.moreIdeas(altreIdee)}
-              </button>
-            </div>
-          )}
         </>
       )}
     </main>
