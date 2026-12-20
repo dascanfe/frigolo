@@ -250,6 +250,7 @@ export const it = {
     vegetables: 'Verdura',
     fish: 'Pesce',
     ideas: 'Idee per i piatti',
+    moreIdeas: (n: number) => `Mostra altre ${n} idee`,
     ingredients: 'Ingredienti',
     hint: 'Tocca un prodotto per metterlo in lista, toccalo ancora per toglierlo.',
     howTo: 'Come si fa',

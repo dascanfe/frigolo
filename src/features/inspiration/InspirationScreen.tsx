@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { PageHeader } from '@/components/PageHeader'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductTile } from '@/components/ProductTile'
@@ -13,6 +13,9 @@ import type { Item, ListEntryWithItem } from '@/types/domain'
 import { MESI } from './mesi'
 import { RecipePhoto } from './RecipePhoto'
 import { RecipeSteps } from './RecipeSteps'
+
+/** Idee mostrate subito: le altre si aprono con un pulsante, per non fare una pagina lunghissima */
+const IDEE_SUBITO = 5
 
 function tileState(entry: ListEntryWithItem | undefined): TileState {
   if (!entry) return 'idle'
@@ -31,6 +34,9 @@ export function InspirationScreen() {
   const mutations = useListMutations()
   const month = currentMonth()
   const contenuto = MESI[month - 1] ?? MESI[0]!
+  const [tutteLeIdee, setTutteLeIdee] = useState(false)
+  const altreIdee = contenuto.piatti.length - IDEE_SUBITO
+  const piatti = tutteLeIdee ? contenuto.piatti : contenuto.piatti.slice(0, IDEE_SUBITO)
 
   const stagione = useMemo(
     () => ({
@@ -114,7 +120,7 @@ export function InspirationScreen() {
           <div className="mt-6">
             <SectionHeader title={t.inspiration.ideas} />
           </div>
-          {contenuto.piatti.map((piatto) => {
+          {piatti.map((piatto) => {
             const ingredienti = piatto.ingredienti
               .map((nome) => byName.get(nome.toLowerCase()))
               .filter((item): item is Item => Boolean(item))
@@ -132,6 +138,17 @@ export function InspirationScreen() {
               </section>
             )
           })}
+          {!tutteLeIdee && altreIdee > 0 && (
+            <div className="px-4">
+              <button
+                type="button"
+                className="flex min-h-11 w-full items-center justify-center rounded-full bg-accent/10 px-4 text-sm font-black text-accent active:bg-accent/20"
+                onClick={() => setTutteLeIdee(true)}
+              >
+                {t.inspiration.moreIdeas(altreIdee)}
+              </button>
+            </div>
+          )}
         </>
       )}
     </main>

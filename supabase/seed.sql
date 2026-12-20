@@ -2,8 +2,8 @@
 -- Frigolo - seed: categorie globali e catalogo base italiano
 -- Idempotente: categorie aggiornate per slug, prodotti base aggiornati per nome
 -- (indice unico su household_id + lower(name), nulls not distinct).
--- 15 categorie, 621 prodotti (carne e pesce separati dalla migration 0029,
--- ingredienti delle ricette di Ispirazioni e prodotti comuni aggiunti dalla 0032).
+-- 15 categorie, 637 prodotti (carne e pesce separati dalla migration 0029,
+-- ingredienti delle ricette di Ispirazioni e prodotti comuni aggiunti dalla 0032 e dalla 0035).
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
@@ -206,6 +206,8 @@ from (values
   ('carne', 'Macinato di maiale', 'Beef', 'kg', '{}'),
   ('carne', 'Spezzatino', 'Beef', 'kg', '{}'),
   ('carne', 'Arrosto di vitello', 'Beef', 'kg', '{}'),
+  ('carne', 'Carne per brasato', 'Beef', 'kg', '{}'),
+  ('carne', 'Spalla di maiale', 'Beef', 'kg', '{}'),
   ('carne', 'Costine di maiale', 'Beef', 'kg', '{}'),
   ('carne', 'Tagliata di manzo', 'Beef', 'kg', '{}'),
   ('carne', 'Scaloppine', 'Beef', 'kg', '{}'),
@@ -240,6 +242,7 @@ from (values
   ('pesce', 'Cozze', 'Shell', 'kg', '{}'),
   ('pesce', 'Vongole', 'Shell', 'kg', '{}'),
   ('pesce', 'Calamari', 'Fish', 'kg', '{}'),
+  ('pesce', 'Nero di seppia', 'Fish', 'conf', '{}'),
   ('pesce', 'Alici', 'Fish', 'kg', '{3,4,5,6,7,8,9,10}'),
   ('pesce', 'Sardine', 'Fish', 'kg', '{5,6,7,8,9}'),
   ('pesce', 'Sgombro', 'Fish', 'kg', '{4,5,6,7,8,9}'),
@@ -313,6 +316,7 @@ from (values
   ('latticini-uova', 'Caciocavallo', 'Amphora', 'pz', '{}'),
   ('latticini-uova', 'Quartirolo', 'CakeSlice', 'g', '{}'),
   ('latticini-uova', 'Montasio', 'CakeSlice', 'g', '{}'),
+  ('latticini-uova', 'Valtellina Casera', 'CakeSlice', 'g', '{}'),
   ('latticini-uova', 'Brie', 'CakeSlice', 'g', '{}'),
   -- Dispensa e secco
   ('dispensa', 'Pasta', 'Wheat', 'conf', '{}'),
@@ -351,14 +355,22 @@ from (values
   ('dispensa', 'Lasagne', 'Layers', 'conf', '{}'),
   ('dispensa', 'Gnocchi', 'Potato', 'conf', '{}'),
   ('dispensa', 'Tortellini', 'Soup', 'conf', '{}'),
+  ('dispensa', 'Ravioli', 'Soup', 'conf', '{}'),
+  ('dispensa', 'Pizzoccheri', 'Wheat', 'conf', '{}'),
+  ('dispensa', 'Bigoli', 'Wheat', 'conf', '{}'),
   ('dispensa', 'Pasta all''uovo', 'Wheat', 'conf', '{}'),
   ('dispensa', 'Riso Arborio', 'Soup', 'conf', '{}'),
+  ('dispensa', 'Riso Vialone Nano', 'Soup', 'conf', '{}'),
   ('dispensa', 'Riso Carnaroli', 'Soup', 'conf', '{}'),
   ('dispensa', 'Riso basmati', 'Soup', 'conf', '{}'),
   ('dispensa', 'Orzo perlato', 'Wheat', 'conf', '{}'),
   ('dispensa', 'Farro', 'Wheat', 'conf', '{}'),
   ('dispensa', 'Polenta', 'Wheat', 'conf', '{}'),
   ('dispensa', 'Semola', 'Wheat', 'conf', '{}'),
+  ('dispensa', 'Semolino', 'Wheat', 'conf', '{}'),
+  ('dispensa', 'Farina di mais', 'PaperBag', 'kg', '{}'),
+  ('dispensa', 'Farina Manitoba', 'PaperBag', 'kg', '{}'),
+  ('dispensa', 'Grano cotto', 'Jar', 'pz', '{}'),
   ('dispensa', 'Farina 00', 'PaperBag', 'kg', '{}'),
   ('dispensa', 'Farina integrale', 'PaperBag', 'kg', '{}'),
   ('dispensa', 'Zucchero a velo', 'PaperBag', 'conf', '{}'),
@@ -380,6 +392,7 @@ from (values
   ('dispensa', 'Olive', 'Jar', 'pz', '{}'),
   ('dispensa', 'Capperi', 'Jar', 'pz', '{}'),
   ('dispensa', 'Giardiniera', 'Jar', 'pz', '{}'),
+  ('dispensa', 'Cetriolini sottaceto', 'Jar', 'pz', '{}'),
   ('dispensa', 'Acciughe sott''olio', 'Can', 'pz', '{}'),
   ('dispensa', 'Piselli in scatola', 'Can', 'pz', '{}'),
   ('dispensa', 'Fagioli secchi', 'Bean', 'conf', '{}'),
@@ -405,6 +418,9 @@ from (values
   ('dispensa', 'Fecola di patate', 'PaperBag', 'conf', '{}'),
   ('dispensa', 'Amido di mais', 'PaperBag', 'conf', '{}'),
   ('dispensa', 'Lievito di birra', 'Package', 'conf', '{}'),
+  ('dispensa', 'Colla di pesce', 'Package', 'conf', '{}'),
+  ('dispensa', 'Canditi', 'Package', 'conf', '{}'),
+  ('dispensa', 'Aroma di fiori d''arancio', 'Package', 'pz', '{}'),
   ('dispensa', 'Vanillina', 'Package', 'conf', '{}'),
   ('dispensa', 'Gocce di cioccolato', 'Grid3x3', 'conf', '{}'),
   ('dispensa', 'Dolcificante', 'Cuboid', 'conf', '{}'),

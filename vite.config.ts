@@ -74,7 +74,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'foto-ricette',
-              expiration: { maxEntries: 80, maxAgeSeconds: ONE_YEAR },
+              expiration: { maxEntries: 200, maxAgeSeconds: ONE_YEAR },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
