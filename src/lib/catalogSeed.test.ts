@@ -42,6 +42,7 @@ const migration = righe('../../supabase/migrations/0029_catalogo_esteso.sql')
 const migrationRicette = righe(
   '../../supabase/migrations/0032_catalogo_ricette_e_nuovi_prodotti.sql',
 )
+const migrationStagione = righe('../../supabase/migrations/0035_catalogo_ricette_di_stagione.sql')
 
 describe('catalogo base (seed.sql)', () => {
   it('ha tra 600 e 660 prodotti', () => {
@@ -141,12 +142,34 @@ describe('migration 0032 (ingredienti delle ricette e prodotti nuovi)', () => {
   })
 })
 
+describe('migration 0035 (ingredienti delle ricette di stagione)', () => {
+  it('i 16 prodotti nuovi sono anche nel seed, identici, e servono a Ispirazioni', () => {
+    expect(migrationStagione).toHaveLength(16)
+    const perNome = new Map(seed.map((r) => [r.nome, r]))
+    const usati = new Set(MESI.flatMap((m) => m.piatti.flatMap((p) => p.ingredienti)))
+    for (const r of migrationStagione) {
+      expect(perNome.get(r.nome), r.nome).toEqual(r)
+      expect(usati.has(r.nome), r.nome).toBe(true)
+    }
+  })
+})
+
 describe('Ispirazioni (mesi.ts)', () => {
   const nomi = new Set(seed.map((r) => r.nome.toLowerCase()))
 
-  it('ci sono tutti i 12 mesi, con 5 idee ciascuno', () => {
+  it('ci sono tutti i 12 mesi: 20 idee da dicembre a giugno, 5 negli altri', () => {
     expect(MESI).toHaveLength(12)
-    for (const mese of MESI) expect(mese.piatti, mese.nome).toHaveLength(5)
+    const venti = new Set([
+      'Dicembre',
+      'Gennaio',
+      'Febbraio',
+      'Marzo',
+      'Aprile',
+      'Maggio',
+      'Giugno',
+    ])
+    for (const mese of MESI)
+      expect(mese.piatti, mese.nome).toHaveLength(venti.has(mese.nome) ? 20 : 5)
   })
 
   it('ogni ingrediente è un prodotto del catalogo', () => {
