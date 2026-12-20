@@ -446,6 +446,55 @@ Le registrazioni sono chiuse (`enable_signup = false` in `[auth]` e `[auth.email
 già pushato): esistono solo i due account di casa. Per aprirle di nuovo, ad esempio per
 cambiare email, basta rimettere `true` e lanciare `supabase config push`.
 
+## App iOS (Capacitor, prototipo)
+
+Piano e motivazioni in `docs/strategia/app-ios.md`. L'app iOS è la stessa build della PWA
+(`dist/`) dentro un guscio nativo [Capacitor](https://capacitorjs.com) 8: il progetto Xcode
+sta in `ios/`, la configurazione in `capacitor.config.ts` (bundle id
+`com.dascanfe.frigolo`, solo iPhone, solo verticale). Usa lo **stesso Supabase** della
+PWA: stessi account, stesse liste, nessuna migrazione dei dati.
+
+Cosa cambia nell'app rispetto al web (tutto in `src/lib/native.ts`, sul web non cambia
+niente):
+
+- la pagina gira su `capacitor://localhost`: i link che escono dall'app (email di
+  conferma e recupero, inviti) usano `https://frigolo.dascanfe.com` (`publicOrigin()`);
+- niente service worker: i file sono nel pacchetto, gli aggiornamenti passano dall'App Store;
+- niente banner di installazione e niente donazioni (regola 3.1.1 dell'App Store);
+- condivisione degli inviti con il foglio di iOS (`@capacitor/share`) e feedback aptico
+  vero (`@capacitor/haptics`);
+- i link universali `/auth/confirm?...` e `/invito/<token>` aprono l'app
+  (`@capacitor/app`) e passano dagli stessi `captureAuthConfirm` e `captureInviteFromUrl`
+  della PWA. Funzionano solo dopo la fase 3 (file `apple-app-site-association` su Vercel e
+  "Associated Domains" in Xcode, che richiedono l'account Apple Developer);
+- la telemetria manda la modalità `app` (il server per ora la conta in `altro`);
+- `delete-account` accetta anche l'origine `capacitor://localhost` (da pubblicare con
+  `supabase functions deploy delete-account`, dopo la revisione di Aglio e l'ok di Daniele).
+
+Requisiti: un Mac con Xcode (ultima versione dal Mac App Store) e le dipendenze installate
+con `pnpm install`. Capacitor 9 richiede Node 24: per restare su Node 22 si usa la 8.
+
+```bash
+pnpm ios:sync    # build web e copia in ios/App/App/public, aggiorna i plugin
+pnpm ios:open    # apre il progetto in Xcode
+```
+
+In Xcode: scegli un simulatore iPhone e premi Run. Per provare **contro Supabase locale**
+(consigliato nel prototipo) crea `.env.local` come nella sezione "Sviluppo in locale" prima
+di `pnpm ios:sync`: il simulatore raggiunge `http://127.0.0.1:54321` del Mac. Attenzione:
+Vite legge `.env.local` anche nella build di produzione, quindi prima di una build per
+TestFlight va tolto o rinominato.
+
+Sull'iPhone vero serve la firma: in Xcode, target App > Signing & Capabilities, "Automatically
+manage signing" e il team di Daniele (account Apple Developer). Icona e splash provvisorie
+si rigenerano con `node scripts/generate-ios-assets.mjs`. Il Privacy Manifest è in
+`ios/App/App/PrivacyInfo.xcprivacy` (bozza da rivedere con Aglio).
+
+Cose da provare nel prototipo (non verificabili da Linux): avvio offline, accesso con
+Turnstile dentro la webview (se il widget rifiuta `localhost`, aggiungerlo ai domini del
+widget su Cloudflare), sessione dopo la chiusura dell'app, condivisione dello scontrino
+(usa ancora `navigator.share` con un file), eliminazione dell'account.
+
 ## Keep-alive di Supabase
 
 Sul piano Free un progetto senza richieste per 7 giorni va in pausa. Il workflow
@@ -502,6 +551,8 @@ ogni tema sono verificati da `theme.test.ts`. La scelta è salvata sul dispositi
 | `pnpm typecheck`    | Solo type check TypeScript                       |
 | `pnpm test`         | Test Vitest (suggerimenti, ricerca fuzzy)        |
 | `pnpm test:watch`   | Test in modalità watch                           |
+| `pnpm ios:sync`     | Build e copia nel progetto iOS (Capacitor)       |
+| `pnpm ios:open`     | Apre il progetto iOS in Xcode (solo su Mac)      |
 
 ## Struttura del progetto
 

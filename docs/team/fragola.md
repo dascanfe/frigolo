@@ -32,6 +32,20 @@ Provato solo in locale (migration 0001-0023, utenti di `supabase/checks/seed_dev
 
 ## Diario
 
+### 2026-12-20 - Prototipo dell'app iOS con Capacitor (branch `fragola/capacitor`)
+
+- Capacitor 8.6.3 (la 9 vuole Node 24) con i plugin App, Haptics e Share; progetto Xcode in
+  `ios/` (bundle `com.dascanfe.frigolo`, solo iPhone, solo verticale, versione 2.6.1,
+  `ITSAppUsesNonExemptEncryption` false). Icona e splash provvisorie dalla mascotte
+  (`scripts/generate-ios-assets.mjs`), Privacy Manifest in bozza.
+- `src/lib/native.ts`: link delle email e degli inviti con l'indirizzo pubblico, niente
+  service worker, niente banner di installazione, niente donazioni, condivisione e aptica
+  native, link universali verso `/auth/confirm` e `/invito/<token>`. Sul web non cambia nulla
+  (provato con Playwright: invito catturato, service worker registrato).
+- `delete-account` accetta l'origine `capacitor://localhost` (da pubblicare con l'ok).
+- Non provato su iOS: da Linux non si compila. Da provare sul Mac (lista in SVILUPPO.md,
+  sezione "App iOS").
+
 ### 2026-11-22 - Utilizzo delle sezioni e delle ricette (branch `fragola/analitiche-uso`, versione 2.6.0)
 
 - Migration 0033: `metrics_record_visit(p_sezione)` (elenco chiuso, limite 'visita' 200
