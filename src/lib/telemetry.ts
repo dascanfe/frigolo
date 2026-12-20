@@ -19,6 +19,7 @@
  * quando la pagina resta nascosta per più di 30 secondi. Se l'app viene chiusa
  * mentre è nascosta, la sessione si manda alla prossima apertura (localStorage).
  */
+import { isNativeApp } from './native'
 import { isStandalone } from './pwa'
 import { getTheme } from './theme'
 import type * as ModuloSupabase from './supabase'
@@ -167,7 +168,8 @@ function mandaSessione(da: number, a: number, eraOffline: boolean) {
   void invia('metrics_record_session', {
     p_secondi: Math.min(secondi, 14_400),
     p_versione: VERSIONE,
-    p_modalita: isStandalone() ? 'standalone' : 'browser',
+    // 'app' = app nativa; finché il server conosce solo standalone e browser la conta in 'altro'
+    p_modalita: isNativeApp() ? 'app' : isStandalone() ? 'standalone' : 'browser',
     p_dispositivo: dispositivo(),
     p_tema: getTheme(),
     p_offline: eraOffline,

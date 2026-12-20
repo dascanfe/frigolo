@@ -10,6 +10,7 @@ import '@/styles/global.css'
 import App from '@/App'
 import { captureInviteFromUrl } from '@/features/lists/inviteCode'
 import { captureAuthConfirm } from '@/lib/authConfirm'
+import { setupNativeApp } from '@/lib/native'
 import { setupChunkErrorReload, setupInstallPrompt, setupServiceWorker } from '@/lib/pwa'
 import { setupTelemetry } from '@/lib/telemetry'
 import { applyStoredTheme } from '@/lib/theme'
@@ -25,6 +26,8 @@ captureInviteFromUrl()
 // link delle email (/auth/confirm?token_hash=...): lo verifica useSession
 captureAuthConfirm()
 setupChunkErrorReload()
+// app iOS (Capacitor): link universali; sul web non fa niente
+setupNativeApp()
 setupServiceWorker()
 setupInstallPrompt()
 // metriche anonime: durata delle sessioni ed errori (vedi telemetry.ts)

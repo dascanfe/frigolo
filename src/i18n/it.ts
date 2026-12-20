@@ -1,3 +1,5 @@
+import { publicHost } from '@/lib/native'
+
 /**
  * Testi dell'interfaccia per profili, liste, inviti e onboarding.
  *
@@ -23,7 +25,7 @@ export const DONATION_SATISPAY_URL =
 
 /** Indirizzo dell'app senza protocollo, per il messaggio d'invito */
 export function appHost(): string {
-  return window.location.host
+  return publicHost()
 }
 
 export const it = {

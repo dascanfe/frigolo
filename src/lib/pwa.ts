@@ -7,6 +7,7 @@ import { registerSW } from 'virtual:pwa-register'
 import { detectInstallPlatform } from './installPlatform'
 import type { InstallPlatform } from './installPlatform'
 import { markInstalled, recordInstallOutcome } from './installNudge'
+import { isNativeApp } from './native'
 
 /* ------------------------------------------------------------------------- */
 /* Service worker                                                            */
@@ -60,7 +61,8 @@ export function shouldReloadOnResume(needRefresh: boolean, hiddenMs: number): bo
 
 /** Da chiamare una volta all'avvio (main.tsx) */
 export function setupServiceWorker() {
-  if (import.meta.env.DEV || !('serviceWorker' in navigator)) return
+  // nell'app nativa i file sono nel pacchetto: niente service worker
+  if (import.meta.env.DEV || isNativeApp() || !('serviceWorker' in navigator)) return
 
   // Il nuovo worker si attiva da solo (skipWaiting). Se la pagina aperta era gia'
   // controllata da un worker, il cambio di controller vuol dire "versione nuova
@@ -251,7 +253,8 @@ export function setupInstallPrompt() {
   // versione nuova, setInstallState({ canPrompt: true }) il prompt di installazione
   if (import.meta.env.DEV) Object.assign(window, { __frigoloPwa: { setSwState, setInstallState } })
   setInstallState({
-    installed: isStandalone(),
+    // l'app nativa è già installata: niente banner né guida
+    installed: isStandalone() || isNativeApp(),
     platform: detectInstallPlatform(navigator.userAgent, navigator.maxTouchPoints),
   })
 

@@ -10,6 +10,7 @@ import type { TurnstileHandle } from '@/components/Turnstile'
 import { readPendingInvite } from '@/features/lists/inviteCode'
 import { PRIVACY_URL, TERMS_URL, it as t } from '@/i18n/it'
 import { MIN_PASSWORD_LENGTH, describeAuthError } from '@/lib/authErrors'
+import { publicOrigin } from '@/lib/native'
 import { supabase } from '@/lib/supabase'
 import { ForgotPasswordScreen } from './ForgotPasswordScreen'
 import { useSignedOutRoute } from './useSignedOutRoute'
@@ -89,7 +90,7 @@ export function LoginScreen({ linkError = null, onLinkErrorDone }: LoginScreenPr
             options: {
               // il profilo nasce già con il nome (trigger su auth.users)
               data: { display_name: displayName.trim().slice(0, 40) },
-              emailRedirectTo: window.location.origin,
+              emailRedirectTo: publicOrigin(),
               captchaToken: captcha,
             },
           })
@@ -114,7 +115,7 @@ export function LoginScreen({ linkError = null, onLinkErrorDone }: LoginScreenPr
     const { error: resendError } = await supabase.auth.resend({
       type: 'signup',
       email: sentTo,
-      options: { emailRedirectTo: window.location.origin, captchaToken: captcha },
+      options: { emailRedirectTo: publicOrigin(), captchaToken: captcha },
     })
     setBusy(false)
     renewCaptcha()
@@ -187,13 +188,13 @@ export function LoginScreen({ linkError = null, onLinkErrorDone }: LoginScreenPr
     const { error: sendError } =
       linkError?.type === 'recovery'
         ? await supabase.auth.resetPasswordForEmail(cleanEmail, {
-            redirectTo: window.location.origin,
+            redirectTo: publicOrigin(),
             captchaToken: captcha,
           })
         : await supabase.auth.resend({
             type: 'signup',
             email: cleanEmail,
-            options: { emailRedirectTo: window.location.origin, captchaToken: captcha },
+            options: { emailRedirectTo: publicOrigin(), captchaToken: captcha },
           })
     setBusy(false)
     renewCaptcha()
