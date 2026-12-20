@@ -170,7 +170,7 @@ esposta riga per riga.
 | Persone nel periodo          | Chi ha aperto almeno una sezione o ha fatto un'azione (`event_days` più `active_days`): è la base delle quote.                                                                                  |
 | Come si fa                   | Tocchi che aprono il procedimento di un piatto: una volta per piatto e per apertura, al massimo 30 piatti; dal server 60 l'ora. Persone diverse che l'hanno aperto.                             |
 | Persone che guardano ricette | Persone diverse che hanno aperto Ispirazioni o un "Come si fa".                                                                                                                                 |
-| Piatti più letti             | Top 15 dei piatti aperti con "Come si fa". Lo slug si accetta solo se è fra i 60 di `metrics.piatti`, altrimenti si scarta (resta il conteggio generico).                                       |
+| Piatti più letti             | Top 15 dei piatti aperti con "Come si fa". Lo slug si accetta solo se è fra i piatti di `metrics.piatti` (165 dalla 2.7.0, migration 0036), altrimenti si scarta (resta il conteggio generico).                                       |
 | Quota che apre Ispirazioni   | Persone che hanno aperto Ispirazioni diviso persone nel periodo. Le versioni prima della 2.6.0 non mandano le visite: nei primi giorni la quota è più bassa del vero.                           |
 
 Ogni riquadro del cruscotto ha una "i" con due righe: cosa misura e perché ci interessa.
