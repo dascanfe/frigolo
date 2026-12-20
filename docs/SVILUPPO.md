@@ -474,6 +474,9 @@ niente):
 Requisiti: un Mac con Xcode (ultima versione dal Mac App Store) e le dipendenze installate
 con `pnpm install`. Capacitor 9 richiede Node 24: per restare su Node 22 si usa la 8.
 
+Prima volta: `bash scripts/ios-check.sh` controlla Node, pnpm, Xcode, simulatore, Docker e
+Supabase locale e dice cosa manca (non modifica niente).
+
 ```bash
 pnpm ios:sync    # build web e copia in ios/App/App/public, aggiorna i plugin
 pnpm ios:open    # apre il progetto in Xcode
