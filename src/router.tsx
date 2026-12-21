@@ -5,6 +5,7 @@ import { ListScreen } from '@/features/list/ListScreen'
 import { CatalogScreen } from '@/features/catalog/CatalogScreen'
 import { SettingsScreen } from '@/features/settings/SettingsScreen'
 import { InspirationScreen } from '@/features/inspiration/InspirationScreen'
+import { SavedRecipesScreen } from '@/features/inspiration/SavedRecipesScreen'
 import { IconPreviewScreen } from '@/features/dev/IconPreviewScreen'
 
 export const router = createBrowserRouter([
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
           },
           { path: 'impostazioni', element: <SettingsScreen /> },
           { path: 'ispirazioni', element: <InspirationScreen /> },
+          { path: 'ricette', element: <SavedRecipesScreen /> },
           // solo in sviluppo: anteprima delle icone custom
           ...(import.meta.env.DEV ? [{ path: 'dev/icone', element: <IconPreviewScreen /> }] : []),
           // i link d'invito li legge main.tsx prima del router (captureInviteFromUrl):

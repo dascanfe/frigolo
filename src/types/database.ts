@@ -350,6 +350,24 @@ export type Database = {
           },
         ]
       }
+      saved_recipes: {
+        Row: {
+          recipe: string
+          saved_at: string
+          user_id: string
+        }
+        Insert: {
+          recipe: string
+          saved_at?: string
+          user_id?: string
+        }
+        Update: {
+          recipe?: string
+          saved_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       shopping_trips: {
         Row: {
           completed_at: string | null
@@ -499,6 +517,7 @@ export type Database = {
       }
       delete_household: { Args: { p_household_id: string }; Returns: undefined }
       export_my_data: { Args: never; Returns: Json }
+      export_my_data_base: { Args: never; Returns: Json }
       find_household_by_invite: { Args: { p_code: string }; Returns: string }
       generate_invite_token: { Args: never; Returns: string }
       generate_join_code: { Args: never; Returns: string }
