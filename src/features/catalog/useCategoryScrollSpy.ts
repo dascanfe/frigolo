@@ -19,6 +19,8 @@ export function useCategoryScrollSpy(
   slugs: readonly string[],
   stickyRef: React.RefObject<HTMLElement | null>,
   endRef: React.RefObject<HTMLElement | null>,
+  /** Id dell'elemento a cui porta ogni slug (di default l'intestazione di categoria) */
+  anchorId: (slug: string) => string = categoryAnchorId,
 ) {
   const [active, setActive] = useState<string | null>(null)
   const lockedRef = useRef<string | null>(null)
@@ -45,7 +47,7 @@ export function useCategoryScrollSpy(
       const line = barBottom() + 56
       let current: string | null = null
       for (const slug of order) {
-        const el = document.getElementById(categoryAnchorId(slug))
+        const el = document.getElementById(anchorId(slug))
         if (el && el.getBoundingClientRect().top <= line) current = slug
         else break
       }
@@ -71,7 +73,7 @@ export function useCategoryScrollSpy(
       window.removeEventListener('resize', onScroll)
       end.disconnect()
     }
-  }, [slugKey, endRef, barBottom])
+  }, [slugKey, endRef, barBottom, anchorId])
 
   // uscendo dalla pagina nessun listener o timer deve restare in giro: a scorrimento
   // finito correggerebbe lo scroll di un'altra schermata
@@ -82,7 +84,7 @@ export function useCategoryScrollSpy(
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       /** Dove deve stare lo scroll perché l'intestazione sia sotto la barra */
       const targetTop = () => {
-        const el = slug ? document.getElementById(categoryAnchorId(slug)) : null
+        const el = slug ? document.getElementById(anchorId(slug)) : null
         if (!el) return 0
         return Math.max(0, el.getBoundingClientRect().top + window.scrollY - barBottom() + 4)
       }
@@ -124,7 +126,7 @@ export function useCategoryScrollSpy(
       // se la pagina è già nel punto giusto non arriva nessuno scroll
       timer = window.setTimeout(release, 400)
     },
-    [barBottom],
+    [barBottom, anchorId],
   )
 
   return { active, goTo }
