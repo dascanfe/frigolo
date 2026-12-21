@@ -24,16 +24,16 @@
 
 ### T2 - Profilo e liste condivise
 
-| Voce                   | Contenuto                                                                                                        |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Finalità               | Far funzionare liste, condivisione, storico, suggerimenti e statistiche della lista                              |
-| Base giuridica         | Contratto (art. 6.1.b)                                                                                           |
-| Interessati            | Utenti registrati e membri delle stesse liste                                                                    |
-| Dati                   | Nome e foto scelti, colore, liste (max 2 per utente, 5 persone), prodotti, note, supermercati, storico acquisti  |
-| Destinatari            | Altri membri della stessa lista; Supabase (responsabile)                                                         |
-| Trasferimenti extra UE | Dati a Francoforte (UE); possibile accesso tecnico da USA (Supabase): DPF o SCC                                  |
-| Conservazione          | Finché la lista ha almeno un membro; foto fino alla sostituzione o cancellazione dell'account                    |
-| Misure di sicurezza    | Row Level Security su ogni tabella, funzioni con controllo di appartenenza, revisione di Aglio su ogni migration |
+| Voce                   | Contenuto                                                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Finalità               | Far funzionare liste, condivisione, storico, suggerimenti e statistiche della lista                                              |
+| Base giuridica         | Contratto (art. 6.1.b)                                                                                                           |
+| Interessati            | Utenti registrati e membri delle stesse liste                                                                                    |
+| Dati                   | Nome e foto scelti, colore, ricette salvate, liste (max 2 per utente, 5 persone), prodotti, note, supermercati, storico acquisti |
+| Destinatari            | Altri membri della stessa lista; Supabase (responsabile)                                                                         |
+| Trasferimenti extra UE | Dati a Francoforte (UE); possibile accesso tecnico da USA (Supabase): DPF o SCC                                                  |
+| Conservazione          | Finché la lista ha almeno un membro; foto fino alla sostituzione o cancellazione dell'account                                    |
+| Misure di sicurezza    | Row Level Security su ogni tabella, funzioni con controllo di appartenenza, revisione di Aglio su ogni migration                 |
 
 ### T3 - Pubblicazione dell'app e log tecnici
 

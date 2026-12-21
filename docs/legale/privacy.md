@@ -1,6 +1,6 @@
 # Informativa sulla privacy di Frigolo
 
-Ultimo aggiornamento: 22 novembre 2026
+Ultimo aggiornamento: 21 dicembre 2026
 
 Frigolo è una lista della spesa condivisa, gratuita e open source. Questa pagina spiega in parole
 semplici quali dati usa Frigolo, perché, con chi li condivide, per quanto li tiene e come puoi
@@ -41,6 +41,8 @@ per un trattamento di questo tipo e di queste dimensioni.
 - Il nome e la foto che scegli tu. Non servono il tuo nome vero né una tua foto: puoi usare un
   soprannome e un'immagine qualsiasi, o nessuna (al posto della foto c'è la mascotte di Frigolo).
 - Il colore che ti distingue nelle liste.
+- Le ricette delle Ispirazioni che salvi con il cuore. Le vedi solo tu, non le persone delle tue
+  liste.
 
 **Contenuto delle liste**
 
