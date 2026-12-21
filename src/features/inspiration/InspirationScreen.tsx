@@ -1,31 +1,26 @@
-import { useMemo } from 'react'
-import { PageHeader } from '@/components/PageHeader'
+import { useMemo, useRef } from 'react'
+import { PageHeader, STICKY_CHIPS_TOP, StickyGlass } from '@/components/PageHeader'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductTile } from '@/components/ProductTile'
 import type { TileState } from '@/components/ProductTile'
 import { SectionHeader } from '@/components/SectionHeader'
 import { useCatalog } from '@/features/catalog/useCatalog'
 import { currentMonth, seasonalItems } from '@/features/catalog/seasonal'
+import { useCategoryScrollSpy } from '@/features/catalog/useCategoryScrollSpy'
 import { useList } from '@/features/list/useList'
 import { useListMutations } from '@/features/list/useToggleItem'
 import { it as t } from '@/i18n/it'
+import { useStuck } from '@/lib/useStuck'
 import type { Item, ListEntryWithItem } from '@/types/domain'
+import { DishStrip } from './DishStrip'
 import { slugPiatto } from './illustrazioni'
 import { MESI } from './mesi'
 import { RecipePhoto } from './RecipePhoto'
 import { RecipeSteps } from './RecipeSteps'
 
-/** Id della scheda del piatto, per l'indice in cima */
-function idPiatto(nome: string) {
-  return `piatto-${slugPiatto(nome)}`
-}
-
-/** Porta alla scheda del piatto (senza animazione per chi riduce il movimento) */
-function vaiAlPiatto(nome: string) {
-  const riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document
-    .getElementById(idPiatto(nome))
-    ?.scrollIntoView({ behavior: riduci ? 'auto' : 'smooth', block: 'start' })
+/** Id della scheda del piatto, a cui porta la barra dei piatti */
+function idPiatto(slug: string) {
+  return `piatto-${slug}`
 }
 
 function tileState(entry: ListEntryWithItem | undefined): TileState {
@@ -45,6 +40,12 @@ export function InspirationScreen() {
   const mutations = useListMutations()
   const month = currentMonth()
   const contenuto = MESI[month - 1] ?? MESI[0]!
+  const nomi = useMemo(() => contenuto.piatti.map((p) => p.nome), [contenuto])
+  const slugs = useMemo(() => nomi.map(slugPiatto), [nomi])
+  const stickyRef = useRef<HTMLDivElement>(null)
+  const endRef = useRef<HTMLDivElement>(null)
+  const stuck = useStuck(stickyRef)
+  const { active, goTo } = useCategoryScrollSpy(slugs, stickyRef, endRef, idPiatto)
 
   const stagione = useMemo(
     () => ({
@@ -105,24 +106,28 @@ export function InspirationScreen() {
         }
       />
 
-      <nav aria-label={t.inspiration.index(contenuto.nome.toLowerCase())} className="px-4 pt-5">
-        <h2 className="pb-2 text-xs font-bold uppercase tracking-[0.08em] text-secondary">
-          {t.inspiration.index(contenuto.nome.toLowerCase())}
-        </h2>
-        <ul className="flex flex-wrap gap-2">
-          {contenuto.piatti.map((piatto) => (
-            <li key={piatto.nome}>
-              <button
-                type="button"
-                className="min-h-10 rounded-full bg-accent/10 px-3 text-sm font-bold text-accent active:bg-accent/20"
-                onClick={() => vaiAlPiatto(piatto.nome)}
-              >
-                {piatto.nome}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <h2 className="px-4 pt-5 text-xs font-bold uppercase tracking-[0.08em] text-secondary">
+        {t.inspiration.index(contenuto.nome.toLowerCase())}
+      </h2>
+      <div
+        ref={stickyRef}
+        className={`sticky z-10 transition-[padding] duration-300 ease-(--ease-organic) ${stuck ? 'pl-[56px]' : ''}`}
+        style={{ top: STICKY_CHIPS_TOP }}
+      >
+        <StickyGlass visible={stuck} top={STICKY_CHIPS_TOP} />
+        <DishStrip
+          nomi={nomi}
+          attivo={active}
+          onSelect={goTo}
+          label={t.inspiration.index(contenuto.nome.toLowerCase())}
+          rowClassName={
+            stuck
+              ? // le schede scorrono dentro la riga e sfumano prima di arrivare alla freccia
+                'pl-2 pr-4 [mask-image:linear-gradient(to_right,transparent,black_10px)]'
+              : 'px-4'
+          }
+        />
+      </div>
 
       {catalog.isPending ? (
         <p className="px-4 pt-6 text-sm text-secondary">{t.inspiration.loading}</p>
@@ -152,7 +157,7 @@ export function InspirationScreen() {
               .map((nome) => byName.get(nome.toLowerCase()))
               .filter((item): item is Item => Boolean(item))
             return (
-              <section key={piatto.nome} id={idPiatto(piatto.nome)} className="mb-9 scroll-mt-16">
+              <section key={piatto.nome} id={idPiatto(slugPiatto(piatto.nome))} className="mb-9">
                 <RecipePhoto nome={piatto.nome} />
                 <h3 className="px-4 font-display text-lg font-bold leading-tight text-primary">
                   {piatto.nome}
@@ -165,6 +170,8 @@ export function InspirationScreen() {
               </section>
             )
           })}
+          {/* sentinella: a fine pagina si evidenzia l'ultimo piatto anche se è corto */}
+          <div ref={endRef} aria-hidden="true" className="h-px" />
         </>
       )}
     </main>
