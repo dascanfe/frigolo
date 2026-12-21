@@ -7,6 +7,10 @@ interface PageHeaderProps {
   title: string
   subtitle?: ReactNode
   className?: string
+  /** Dove porta la freccia (di solito la lista) */
+  backTo?: string
+  /** Nome accessibile della freccia, se non porta alla lista */
+  backLabel?: string
 }
 
 /** Distanza dal bordo alto (oltre l'area sicura) del cerchio con la freccia: le barre appiccicose si attaccano alla stessa altezza */
@@ -54,14 +58,20 @@ export const STICKY_LEFT_GAP = 'pl-[62px]'
  * contenuto, senza fasce. Il titolo scorre con la pagina e a inizio pagina sta
  * accanto al cerchio.
  */
-export function PageHeader({ title, subtitle, className }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  subtitle,
+  className,
+  backTo = '/',
+  backLabel = t.nav.back,
+}: PageHeaderProps) {
   return (
     <header className={['px-4 pt-3 pb-1', className ?? ''].filter(Boolean).join(' ')}>
       {/* area di tocco 44px, cerchio di vetro visibile 36px: il bordo destro del cerchio sta a 52px */}
       <Link
-        to="/"
-        aria-label={t.nav.back}
-        title={t.nav.back}
+        to={backTo}
+        aria-label={backLabel}
+        title={backLabel}
         className="group fixed z-30 flex size-11 items-center justify-center"
         style={{
           top: STICKY_TOP,

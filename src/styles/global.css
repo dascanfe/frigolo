@@ -945,3 +945,22 @@
     transition: none;
   }
 }
+
+/* Cuore delle ricette: un piccolo battito quando si salva */
+@media (prefers-reduced-motion: no-preference) {
+  .heart-pop {
+    animation: heart-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

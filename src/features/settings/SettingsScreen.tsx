@@ -45,6 +45,7 @@ import type { Item } from '@/types/domain'
 import { EditItemSheet } from './EditItemSheet'
 import { MyDataSection } from './MyDataSection'
 import { PasswordSheet } from './PasswordSheet'
+import { SavedRecipesSection } from './SavedRecipesSection'
 import { ProfileSheet } from './ProfileSheet'
 import { ThemePicker } from './ThemePicker'
 
@@ -178,6 +179,9 @@ export function SettingsScreen() {
         </span>
         <Pencil size={18} className="text-secondary" aria-hidden="true" />
       </button>
+
+      {/* ---------------- Ricette salvate ---------------- */}
+      <SavedRecipesSection userId={userId} />
 
       {/* ---------------- Lista aperta ---------------- */}
       <SectionHeader

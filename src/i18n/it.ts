@@ -237,6 +237,7 @@ export const it = {
     analytics: 'Analitiche',
     openAnalytics: (listName: string) => `Analitiche della lista ${listName}`,
     settings: 'Impostazioni',
+    backToSettings: 'Torna alle Impostazioni',
     inspiration: 'Ispirazioni',
     inspirationCta: 'Non sai cosa comprare? Prendi ispirazione!',
   },
@@ -257,6 +258,28 @@ export const it = {
     howToMore: (n: number) => `Leggi tutti i ${n} passi`,
     howToLess: 'Chiudi il procedimento',
     servings: 'Dosi indicative per 2 persone',
+  },
+  savedRecipes: {
+    title: 'Le tue ricette',
+    subtitle:
+      'Le ricette che hai salvato dalle Ispirazioni: restano qui anche quando cambia il mese.',
+    section: 'Le tue ricette',
+    save: (nome: string) => `Salva la ricetta ${nome}`,
+    unsave: (nome: string) => `Togli ${nome} dalle ricette salvate`,
+    saved: 'Ricetta salvata',
+    removed: 'Ricetta tolta dalle salvate',
+    failed: 'Non sono riuscito a salvare. Riprova tra poco.',
+    loading: 'Carico le ricette...',
+    empty:
+      'Ancora nessuna ricetta salvata. Nelle Ispirazioni tocca il cuore accanto a un piatto per ritrovarlo qui.',
+    emptyCta: 'Vai alle Ispirazioni',
+    fromMonth: (mese: string) => `Ricetta di ${mese}`,
+    openAll: 'Vedi tutte',
+    firstTitle: 'Ricetta salvata!',
+    firstText:
+      'La ritrovi nelle Impostazioni, sotto "Le tue ricette", anche quando le Ispirazioni cambiano mese.',
+    firstGo: 'Vai alle tue ricette',
+    firstOk: 'Ho capito',
   },
   season: {
     title: 'Di stagione',
