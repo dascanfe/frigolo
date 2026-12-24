@@ -23,4 +23,11 @@ describe('pickCurrentList', () => {
   it('se la lista salvata non esiste più torna alla più vecchia', () => {
     expect(pickCurrentList(lists, 'lasciata')).toBe('casa')
   })
+
+  it("a parità di data non dipende dall'ordine in cui arrivano", () => {
+    const a = { id: 'a', joinedAt: '2026-12-01T10:00:00Z' }
+    const b = { id: 'b', joinedAt: '2026-12-01T10:00:00Z' }
+    expect(pickCurrentList([a, b], null)).toBe('a')
+    expect(pickCurrentList([b, a], null)).toBe('a')
+  })
 })

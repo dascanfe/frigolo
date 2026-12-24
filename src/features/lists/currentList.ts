@@ -14,7 +14,10 @@ export interface ListRef {
 export function pickCurrentList(lists: readonly ListRef[], storedId: string | null): string | null {
   if (lists.length === 0) return null
   if (storedId && lists.some((list) => list.id === storedId)) return storedId
-  const oldest = [...lists].sort((a, b) => a.joinedAt.localeCompare(b.joinedAt))[0]
+  const oldest = [...lists].sort(
+    // a parità di data decide l'id: l'ordine del database cambia a ogni modifica
+    (a, b) => a.joinedAt.localeCompare(b.joinedAt) || a.id.localeCompare(b.id),
+  )[0]
   return oldest?.id ?? null
 }
 

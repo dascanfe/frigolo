@@ -101,9 +101,20 @@ export function InvitePanel({ household, peopleCount, onRotated }: InvitePanelPr
   return (
     <div className="flex flex-col gap-3">
       {expired ? (
-        <p className="rounded-2xl bg-sand/50 px-4 py-3 text-sm text-primary" role="status">
-          {t.invite.expired}
-        </p>
+        <>
+          <p className="rounded-2xl bg-sand/50 px-4 py-3 text-sm text-primary" role="status">
+            {t.invite.expired}
+          </p>
+          {/* niente conferma: il codice e il link di prima non funzionano già più */}
+          <Button
+            fullWidth
+            icon={<RefreshCw size={18} aria-hidden="true" />}
+            onClick={() => void rotate()}
+            disabled={rotating}
+          >
+            {rotating ? t.common.wait : t.invite.newCodeButton}
+          </Button>
+        </>
       ) : (
         <>
           <Button
@@ -143,7 +154,7 @@ export function InvitePanel({ household, peopleCount, onRotated }: InvitePanelPr
         </>
       )}
 
-      {confirmRotate ? (
+      {expired ? null : confirmRotate ? (
         <div className="flex flex-col gap-2 rounded-2xl bg-sand/40 p-3" role="alertdialog">
           <p className="text-sm text-primary">{t.invite.newCodeConfirm}</p>
           <div className="flex gap-2">
