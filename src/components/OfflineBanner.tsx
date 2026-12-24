@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react'
 import { CloudOff, RefreshCw } from 'lucide-react'
 import { useOnlineStatus, usePendingListMutations } from '@/lib/offlineQueue'
 import { it as t } from '@/i18n/it'
+
+/** Con la rete, la coda si svuota in un attimo: si segnala solo se dura */
+const SYNC_DELAY_MS = 1500
 
 /**
  * Pillola discreta in alto: compare offline, o mentre le modifiche fatte
@@ -10,7 +14,18 @@ export function OfflineBanner() {
   const online = useOnlineStatus()
   const pending = usePendingListMutations()
 
-  if (online && pending === 0) return null
+  const syncing = online && pending > 0
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    if (!syncing) return
+    const timeout = window.setTimeout(() => setSlow(true), SYNC_DELAY_MS)
+    return () => {
+      window.clearTimeout(timeout)
+      setSlow(false)
+    }
+  }, [syncing])
+
+  if (online && !(syncing && slow)) return null
 
   let message: string
   if (!online) {

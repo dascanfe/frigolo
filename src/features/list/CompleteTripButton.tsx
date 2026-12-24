@@ -5,12 +5,12 @@ import { Button } from '@/components/Button'
 import { Icon } from '@/components/Icon'
 import { TextField } from '@/components/TextField'
 import { it as t } from '@/i18n/it'
-import { describeDbError } from '@/lib/dbErrors'
+import { useOnlineStatus } from '@/lib/offlineQueue'
 import { toast } from '@/lib/toast'
 import { formatQuantity, pluralize } from '@/lib/format'
 import type { ListEntryWithItem } from '@/types/domain'
 import { useStores } from './useStores'
-import { useCompleteTrip } from './useToggleItem'
+import { useListMutations } from './useToggleItem'
 
 interface CompleteTripButtonProps {
   cart: ListEntryWithItem[]
@@ -56,7 +56,8 @@ export function CompleteTripButton({ cart, todoCount, suggestedStore }: Complete
 
   const [open, setOpen] = useState(false)
   const [store, setStore] = useState('')
-  const complete = useCompleteTrip()
+  const { completeTrip } = useListMutations()
+  const online = useOnlineStatus()
   const { stores } = useStores()
 
   /** Supermercati della lista, prima quelli dei prodotti nel carrello */
@@ -65,17 +66,20 @@ export function CompleteTripButton({ cart, todoCount, suggestedStore }: Complete
     return [...stores.filter((s) => inCart.has(s)), ...stores.filter((s) => !inCart.has(s))]
   }, [cart, stores])
 
-  async function confirm() {
-    try {
-      await complete.mutateAsync(store.trim() || null)
-      setOpen(false)
-      setStore('')
-      // il messaggio arriva a goccia sparita: comparirebbe proprio sopra l'uscita
-      const message = t.trip.done(pluralize(cart.length, 'prodotto', 'prodotti'))
-      window.setTimeout(() => toast(message, 'success'), LEAVE_MS)
-    } catch (error) {
-      toast(describeDbError(error, t.trip.failed), 'error')
-    }
+  function confirm() {
+    if (cart.length === 0) return
+    const count = pluralize(cart.length, 'prodotto', 'prodotti')
+    const message = online ? t.trip.done(count) : t.trip.doneOffline(count)
+    let failed = false
+    completeTrip(store.trim() || null, () => {
+      failed = true
+    })
+    setOpen(false)
+    setStore('')
+    // il messaggio arriva a goccia sparita: comparirebbe proprio sopra l'uscita
+    window.setTimeout(() => {
+      if (!failed) toast(message, 'success')
+    }, LEAVE_MS)
   }
 
   return (
@@ -130,11 +134,9 @@ export function CompleteTripButton({ cart, todoCount, suggestedStore }: Complete
             fullWidth
             icon={<Check size={18} aria-hidden="true" />}
             onClick={confirm}
-            disabled={complete.isPending}
+            disabled={cart.length === 0}
           >
-            {complete.isPending
-              ? t.trip.saving
-              : t.trip.confirm(pluralize(cart.length, 'prodotto', 'prodotti'))}
+            {t.trip.confirm(pluralize(cart.length, 'prodotto', 'prodotti'))}
           </Button>
         }
       >

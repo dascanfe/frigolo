@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useHousehold } from '@/features/auth/useHousehold'
 import { haptics } from '@/lib/haptics'
-import { LIST_MUTATION_KEY } from '@/lib/offlineQueue'
+import { LIST_MUTATION_KEY, applyListChange } from '@/lib/offlineQueue'
 import type { ListMutationVariables } from '@/lib/offlineQueue'
 import { markFirstAdd, triggerTip } from '@/features/tips/tips'
-import { describeQuotaError } from '@/lib/dbErrors'
-import { supabase } from '@/lib/supabase'
+import { describeDbError, describeQuotaError } from '@/lib/dbErrors'
+import { it as t } from '@/i18n/it'
 import { toast } from '@/lib/toast'
 import type { Item, ListEntry, ListEntryStatus } from '@/types/domain'
 import { listQueryKey } from './useList'
@@ -28,20 +28,6 @@ interface MutationContext {
   previous: ListEntry[]
 }
 
-/** Come cambia la cache della lista per ogni tipo di modifica */
-function applyChange(rows: ListEntry[], variables: ListMutationVariables): ListEntry[] {
-  switch (variables.type) {
-    case 'insert':
-      return [...rows.filter((r) => r.item_id !== variables.row.item_id), variables.row]
-    case 'remove':
-      return rows.filter((r) => r.id !== variables.entryId)
-    case 'patch':
-      return rows.map((r) => (r.id === variables.entryId ? { ...r, ...variables.changes } : r))
-    case 'clear':
-      return []
-  }
-}
-
 /**
  * Tutte le mutation sulla lista, con optimistic update e rollback.
  * La cache di ['list', householdId] viene aggiornata subito; se la richiesta
@@ -62,11 +48,15 @@ export function useListMutations() {
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey })
       const previous = queryClient.getQueryData<ListEntry[]>(queryKey) ?? []
-      queryClient.setQueryData<ListEntry[]>(queryKey, applyChange(previous, variables))
+      queryClient.setQueryData<ListEntry[]>(queryKey, applyListChange(previous, variables))
       return { previous }
     },
-    onError: (error, _variables, context) => {
+    onError: (error, variables, context) => {
       if (context) queryClient.setQueryData(queryKey, context.previous)
+      if (variables.type === 'complete') {
+        toast(describeDbError(error, t.trip.failed), 'error')
+        return
+      }
       // i limiti della lista (300 prodotti) vanno spiegati, il resto si riprova da solo
       const quota = describeQuotaError(error)
       if (quota) toast(quota, 'error')
@@ -136,30 +126,19 @@ export function useListMutations() {
     clear() {
       mutation.mutate({ type: 'clear', householdId })
     },
-    lastError: mutation.error,
-  }
-}
-
-/** Completa la spesa: carrello -> storico, via RPC */
-export function useCompleteTrip() {
-  const { household } = useHousehold()
-  const queryClient = useQueryClient()
-
-  return useMutation({
-    mutationFn: async (store: string | null) => {
-      const { data, error } = await supabase.rpc('complete_shopping_trip', {
-        p_household_id: household.id,
-        p_store: store ?? undefined,
-      })
-      if (error) throw error
-      return data
-    },
-    onSuccess: () => {
+    /**
+     * Spesa finita: carrello -> storico. Passa dalla stessa coda delle altre
+     * modifiche: parte dopo gli ultimi tocchi e, senza rete, resta in attesa
+     * anche se si chiude l'app.
+     */
+    completeTrip(store: string | null, onError: () => void) {
       haptics.success()
       triggerTip('firstTrip')
-      void queryClient.invalidateQueries({ queryKey: listQueryKey(household.id) })
-      void queryClient.invalidateQueries({ queryKey: ['purchases', household.id] })
-      void queryClient.invalidateQueries({ queryKey: ['analytics', household.id] })
+      mutation.mutate(
+        { type: 'complete', id: crypto.randomUUID(), householdId, store },
+        { onError },
+      )
     },
-  })
+    lastError: mutation.error,
+  }
 }

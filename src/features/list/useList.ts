@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useHousehold } from '@/features/auth/useHousehold'
 import { useCatalog } from '@/features/catalog/useCatalog'
+import { withPendingChanges } from '@/lib/offlineQueue'
 import { supabase } from '@/lib/supabase'
 import type { ListEntry, ListEntryWithItem } from '@/types/domain'
 
@@ -11,6 +12,7 @@ const collator = new Intl.Collator('it', { sensitivity: 'base' })
 
 /** Righe grezze della lista attiva dell'household */
 export function useListQuery(householdId: string) {
+  const queryClient = useQueryClient()
   return useQuery({
     queryKey: listQueryKey(householdId),
     queryFn: async (): Promise<ListEntry[]> => {
@@ -19,7 +21,7 @@ export function useListQuery(householdId: string) {
         .select('*')
         .eq('household_id', householdId)
       if (error) throw error
-      return data
+      return withPendingChanges(queryClient, householdId, data)
     },
   })
 }
