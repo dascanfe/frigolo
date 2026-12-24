@@ -413,6 +413,9 @@ si legge tenendo premuta la tile.
   compare entro un secondo.
 - **Cache persistente**: la cache di TanStack Query vive anche su IndexedDB (7 giorni),
   quindi catalogo e lista si leggono anche senza rete.
+- **Una modifica alla volta**: le modifiche alla lista, "Spesa finita" compresa,
+  condividono lo scope `list` e partono in ordine. Una richiesta senza risposta
+  scade dopo 15 secondi e si riprova; gli errori definitivi del database no.
 - **Coda offline**: le modifiche alla lista fatte senza rete restano visibili
   (optimistic update), vengono salvate su IndexedDB e inviate al ritorno online, anche
   dopo aver chiuso e riaperto l'app. Un banner in alto lo segnala.

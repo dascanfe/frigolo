@@ -49,7 +49,9 @@ describe('temi', () => {
   it("testo sopra l'accento leggibile in ogni tema (Spesa finita)", () => {
     for (const { palette } of THEMES) {
       const text = hexToRgb(onAccentColor(palette))
-      expect(contrast(text, hexToRgb(palette.brick))).toBeGreaterThanOrEqual(3.5)
+      expect(contrast(text, hexToRgb(palette.brick))).toBeGreaterThanOrEqual(4.5)
+      // link e testi con l'accento, sul fondo dell'app
+      expect(contrast(hexToRgb(palette.brick), hexToRgb(palette.bg))).toBeGreaterThanOrEqual(4.5)
     }
     const autunno = THEMES[0]
     // il default di tokens.css deve coincidere con quello calcolato per Autunno

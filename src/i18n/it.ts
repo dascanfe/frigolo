@@ -316,8 +316,8 @@ export const it = {
   trip: {
     title: 'Spesa finita 🥳',
     done: (count: string) => `Spesa finita: ${count}`,
+    doneOffline: (count: string) => `Spesa finita: ${count}. La registro appena torna la rete.`,
     confirm: (count: string) => `Conferma ${count}`,
-    saving: 'Salvo...',
     intro: 'I prodotti nel carrello finiscono nello storico degli acquisti.',
     remaining: (count: string) => ` ${count} in lista per la prossima volta.`,
     where: 'Dove hai fatto la spesa?',
