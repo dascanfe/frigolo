@@ -6,27 +6,29 @@ import { useHousehold } from '@/features/auth/useHousehold'
 import { InvitePanel } from '@/features/lists/InvitePanel'
 import { useInvalidateLists } from '@/features/lists/useLists'
 import {
+  closeShareNudges,
   dismissShareNudge,
-  isShareNudgePending,
+  getShareNudge,
   subscribeShareNudge,
 } from '@/features/tips/shareNudge'
 import { it as t } from '@/i18n/it'
 
 /**
- * Dopo il primo prodotto, una volta sola: "La spesa si fa in due?" con il
- * pannello d'invito. È una scheda dentro la pagina, non un popup, e sparisce
+ * "La spesa si fa in due?" con il pannello d'invito: dopo il primo prodotto e
+ * dopo una spesa finita da soli, una volta per ciascuno (vedi shareNudge.ts). È una scheda dentro la pagina, non un popup, e sparisce
  * se la lista ha già altre persone.
  */
 export function ShareNudge() {
   const { household, members, userId } = useHousehold()
   const invalidateLists = useInvalidateLists()
-  const pending = useSyncExternalStore(subscribeShareNudge, isShareNudgePending, () => false)
+  const moment = useSyncExternalStore(subscribeShareNudge, getShareNudge, () => null)
+  const pending = moment !== null
   const [sheetOpen, setSheetOpen] = useState(false)
 
   const shared = members.length > 1
   // qualcuno è già entrato: l'invito non serve più
   useEffect(() => {
-    if (shared && pending) dismissShareNudge()
+    if (shared && pending) closeShareNudges()
   }, [shared, pending])
 
   if ((!pending || shared) && !sheetOpen) return null
@@ -44,7 +46,9 @@ export function ShareNudge() {
             draggable={false}
           />
           <div className="min-w-0 flex-1 text-sm">
-            <p className="font-bold text-primary">{t.shareNudge.title}</p>
+            <p className="font-bold text-primary">
+              {moment === 'trip' ? t.shareNudge.tripTitle : t.shareNudge.title}
+            </p>
             <p className="text-xs text-secondary">{t.shareNudge.text}</p>
           </div>
           <Button className="h-10 shrink-0 px-4 text-sm" onClick={() => setSheetOpen(true)}>

@@ -3,6 +3,7 @@ import { useHousehold } from '@/features/auth/useHousehold'
 import { haptics } from '@/lib/haptics'
 import { LIST_MUTATION_KEY, applyListChange } from '@/lib/offlineQueue'
 import type { ListMutationVariables } from '@/lib/offlineQueue'
+import { armTripShareNudge } from '@/features/tips/shareNudge'
 import { markFirstAdd, triggerTip } from '@/features/tips/tips'
 import { describeDbError, describeQuotaError } from '@/lib/dbErrors'
 import { it as t } from '@/i18n/it'
@@ -39,7 +40,7 @@ interface MutationContext {
  * le modifiche fatte offline vengono riprese anche dopo aver chiuso l'app.
  */
 export function useListMutations() {
-  const { household, userId } = useHousehold()
+  const { household, members, userId } = useHousehold()
   const queryClient = useQueryClient()
   const queryKey = listQueryKey(household.id)
 
@@ -134,6 +135,7 @@ export function useListMutations() {
     completeTrip(store: string | null, onError: () => void) {
       haptics.success()
       triggerTip('firstTrip')
+      if (members.length === 1) armTripShareNudge()
       mutation.mutate(
         { type: 'complete', id: crypto.randomUUID(), householdId, store },
         { onError },

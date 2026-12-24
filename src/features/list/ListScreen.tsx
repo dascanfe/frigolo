@@ -1,6 +1,5 @@
 import {
   ChevronDown,
-  ChevronRight,
   History,
   LayoutGrid,
   MapPin,
@@ -27,8 +26,7 @@ import { InstallCard } from '@/features/install/InstallCard'
 import { ListSwitcherSheet } from '@/features/lists/ListSwitcherSheet'
 import { armShareNudge } from '@/features/tips/shareNudge'
 import { dismissTip, triggerTip } from '@/features/tips/tips'
-import { currentMonth } from '@/features/catalog/seasonal'
-import { MESI } from '@/features/inspiration/mesi'
+import { InspirationCard } from '@/features/inspiration/InspirationCard'
 import { useSearch } from '@/features/search/useSearch'
 import { recordEvent } from '@/lib/telemetry'
 import { usePurchaseHistoryQuery } from '@/features/suggestions/useSuggestions'
@@ -341,7 +339,7 @@ export function ListScreen() {
         inputRef={searchInputRef}
       />
 
-      {!searching && !isEmpty && <ShareNudge />}
+      {!searching && <ShareNudge />}
       {!searching && !isEmpty && <InstallCard />}
 
       {!searching && storesInList.length > 0 && (
@@ -555,6 +553,9 @@ export function ListScreen() {
         </>
       )}
 
+      {/* subito dopo la lista, prima degli ultimi acquisti: in fondo non la vedeva nessuno */}
+      {!searching && <InspirationCard />}
+
       {!searching && recentItems.length > 0 && (
         <section className="mt-8 border-t border-subtle pt-4">
           <SectionHeader
@@ -581,37 +582,7 @@ export function ListScreen() {
         </section>
       )}
 
-      {!searching && (
-        <Link
-          to="/ispirazioni"
-          className="inspiration-card mx-4 mt-8 flex min-h-[104px] items-center gap-3 overflow-hidden rounded-3xl py-3 pr-3 pl-5 text-left ring-1 ring-subtle"
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="font-display text-xl leading-tight font-bold text-primary">
-              {t.inspiration.ctaTitle}
-            </span>
-            <span className="text-sm leading-snug text-secondary">
-              {t.inspiration.ctaSubtitle(MESI[currentMonth() - 1]?.nome.toLowerCase() ?? '')}
-            </span>
-          </span>
-          <img
-            src="/mascot-happy.webp"
-            alt=""
-            width={72}
-            height={72}
-            className="size-[72px] shrink-0 object-contain"
-            draggable={false}
-          />
-          <ChevronRight
-            size={22}
-            strokeWidth={2.5}
-            className="shrink-0 text-accent"
-            aria-hidden="true"
-          />
-        </Link>
-      )}
-
-      {/* in fondo, dopo gli ultimi acquisti e le ispirazioni: il caffè, come nelle impostazioni */}
+      {/* in fondo, dopo gli ultimi acquisti: il caffè, come nelle impostazioni */}
       {!searching && <DonationNote className="mx-4 mt-8 mb-6" />}
 
       <EntrySheet target={sheetTarget} onClose={() => setSheetTarget(null)} />
