@@ -77,7 +77,7 @@ export function RecipeSteps({ nome, passi }: RecipeStepsProps) {
 
             <button
               type="button"
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-accent/10 px-4 text-sm font-black text-accent active:bg-accent/20"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-accent/10 px-4 text-sm font-black text-primary active:bg-accent/20"
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => {
