@@ -195,7 +195,7 @@ export const it = {
     newCodeButton: 'Crea un nuovo invito',
     newCodeDone: 'Nuovo invito pronto',
     validUntil: (date: string) => `Codice e link valgono fino al ${date}.`,
-    expired: 'Questo invito è scaduto. Tocca "Nuovo invito" e mandalo di nuovo.',
+    expired: "L'invito di prima è scaduto: creane uno nuovo e mandalo a chi vuoi.",
     later: 'Lo faccio dopo',
     done: 'Fatto',
     message: (list: string, link: string, app: string, code: string) =>
@@ -243,8 +243,9 @@ export const it = {
   },
   inspiration: {
     title: (month: string) => `Ispirazioni di ${month}`,
-    ctaTitle: 'Non sai cosa comprare?',
-    ctaSubtitle: (month: string) => `Prendi ispirazione: cosa è di stagione a ${month}`,
+    ctaTitle: 'Non sai cosa cucinare?',
+    ctaSubtitle: (dish: string, others: number, month: string) =>
+      `${dish} e altre ${others} idee per ${month}`,
     loading: 'Carico i prodotti...',
     inSeason: 'Di stagione questo mese',
     fruit: 'Frutta',
@@ -397,6 +398,7 @@ export const it = {
   },
   shareNudge: {
     title: 'La spesa si fa in due?',
+    tripTitle: 'La prossima spesa in due?',
     text: 'Invita chi la fa con te: vedete la stessa lista.',
     button: 'Invita',
     dismiss: 'Non ora',
