@@ -6,3 +6,5 @@ src/types/database.ts
 supabase/templates
 # cruscotto: stesso stile del cruscotto delle statistiche del sito, scritto a mano
 landing/statistiche
+# progetto Xcode dell'app iOS (generato da Capacitor)
+ios

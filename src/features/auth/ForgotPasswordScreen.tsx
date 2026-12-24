@@ -8,6 +8,7 @@ import { Turnstile } from '@/components/Turnstile'
 import type { TurnstileHandle } from '@/components/Turnstile'
 import { it as t } from '@/i18n/it'
 import { describeAuthError } from '@/lib/authErrors'
+import { publicOrigin } from '@/lib/native'
 import { supabase } from '@/lib/supabase'
 
 interface ForgotPasswordScreenProps {
@@ -52,7 +53,7 @@ export function ForgotPasswordScreen({ initialEmail = '', onBack }: ForgotPasswo
     setBusy(true)
     setError(null)
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-      redirectTo: window.location.origin,
+      redirectTo: publicOrigin(),
       captchaToken: captchaToken ?? undefined,
     })
     setBusy(false)

@@ -1,5 +1,6 @@
 import { Coffee } from 'lucide-react'
 import { DONATION_SATISPAY_URL, DONATION_URL, it as t } from '@/i18n/it'
+import { isNativeApp } from '@/lib/native'
 import { recordEvent } from '@/lib/telemetry'
 
 /** Marchio PayPal (Simple Icons, CC0) nel blu del marchio */
@@ -31,8 +32,13 @@ const METHODS = [
   { label: 'Satispay', href: DONATION_SATISPAY_URL, Logo: SatispayLogo, evento: 'sostegno_2' },
 ] as const
 
-/** Riga discreta "Offrimi un caffè" con PayPal e Satispay: in fondo alla home e alle impostazioni */
+/**
+ * Riga discreta "Offrimi un caffè" con PayPal e Satispay: in fondo alla home e alle impostazioni.
+ * Solo sul web: nell'app nativa non compare.
+ */
 export function DonationNote({ className }: { className?: string }) {
+  // App Store: una mancia allo sviluppatore con link esterni non è ammessa (regola 3.1.1)
+  if (isNativeApp()) return null
   return (
     <div
       className={['flex flex-col items-center gap-2 text-center', className ?? '']

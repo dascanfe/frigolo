@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', 'src/types/database.ts'] },
+  { ignores: ['dist', 'ios', 'dev-dist', 'node_modules', 'src/types/database.ts'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

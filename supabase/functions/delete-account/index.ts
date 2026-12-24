@@ -25,10 +25,12 @@ import { createClient } from 'npm:@supabase/supabase-js@2.58.0'
 
 // Domini pubblici dell'app. In locale se ne aggiungono altri con il segreto
 // FRIGOLO_DEV_ORIGINS (in config.toml, [edge_runtime.secrets]), che in
-// produzione non è impostato.
+// produzione non è impostato. `capacitor://localhost` è l'origine dell'app iOS
+// (Capacitor): la richiesta resta comunque valida solo con il token dell'utente.
 const ALLOWED_ORIGINS = new Set([
   'https://frigolo.dascanfe.com',
   'https://frigolo-app.vercel.app',
+  'capacitor://localhost',
   ...(Deno.env.get('FRIGOLO_DEV_ORIGINS') ?? '')
     .split(',')
     .map((o) => o.trim())

@@ -2,6 +2,7 @@ import { Check, Link2, RefreshCw, Send } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/Button'
 import { appHost, it as t } from '@/i18n/it'
+import { isNativeApp, publicOrigin } from '@/lib/native'
 import { toast } from '@/lib/toast'
 import type { Household } from '@/types/domain'
 import { inviteLink } from './inviteCode'
@@ -45,7 +46,7 @@ export function InvitePanel({ household, peopleCount, onRotated }: InvitePanelPr
   // l'ora in cui il pannello si apre basta per decidere se l'invito è scaduto
   const [openedAt] = useState(() => Date.now())
 
-  const link = inviteLink(window.location.origin, household.invite_token)
+  const link = inviteLink(publicOrigin(), household.invite_token)
   // codice e link scadono insieme (7 giorni); vale la scadenza più vicina
   const expiresAt = new Date(
     Math.min(
@@ -58,7 +59,17 @@ export function InvitePanel({ household, peopleCount, onRotated }: InvitePanelPr
   const message = t.invite.message(household.name, link, appHost(), household.join_code)
 
   async function share() {
-    if (typeof navigator.share === 'function') {
+    // app nativa: foglio di condivisione di iOS
+    if (isNativeApp()) {
+      try {
+        const { Share } = await import('@capacitor/share')
+        await Share.share({ title: t.invite.shareTitle(household.name), text: message })
+        return
+      } catch (shareError) {
+        // chiuso senza scegliere: va bene così; altri errori: si copia il messaggio
+        if (/cancel/i.test(String((shareError as Error | undefined)?.message))) return
+      }
+    } else if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: t.invite.shareTitle(household.name), text: message })
         return
