@@ -21,6 +21,8 @@ quelli noti a oggi: vanno ricontrollati sulle pagine ufficiali prima di pagare.
   Tempo: **4-6 settimane** di lavoro della squadra, più i tempi di Apple.
 - **Nessuna migrazione dei dati**: l'app parla con lo stesso progetto Supabase. Le uniche
   modifiche al database sono aggiunte (tabella dei token per le notifiche).
+- **Partita IVA**: per pubblicare l'app gratis non serve. Per vendere l'app o fare acquisti
+  nell'app con continuità quasi certamente sì (vedi punto 7).
 
 ## 1. Le strade a confronto
 
@@ -49,8 +51,8 @@ Capacitor, senza buttare nulla.
   numero D-U-N-S e un'entità giuridica, settimane in più). Per partire basta la persona fisica.
 - **Stato di "trader" (Digital Services Act, UE)**: App Store Connect chiede se chi pubblica è
   un professionista. Se sì, indirizzo, telefono ed email diventano pubblici sulla scheda.
-  Per un'app gratuita senza vendite di solito si dichiara "non trader"; con le donazioni il
-  caso va valutato (vedi punto 3).
+  Per un'app gratuita, senza vendite e senza pubblicità, si dichiara "non trader": è la
+  scelta consigliata. Le donazioni restano sul sito, fuori dall'app (vedi punti 3 e 7).
 - **Mac con Xcode** (versione recente, l'App Store richiede l'SDK attuale): per compilare,
   firmare, provare sul simulatore e caricare. Daniele ha già un Mac: basta installare Xcode
   (gratis dal Mac App Store, una decina di GB).
@@ -212,6 +214,53 @@ function (provate in locale), i testi della scheda, le etichette privacy, il Pri
 icone e schermate, la checklist di revisione e le istruzioni passo passo per ogni azione di
 Daniele. Niente account creati e niente credenziali inserite da noi.
 
+## 7. Partita IVA, vendite e acquisti nell'app
+
+Nota: indicazioni generali, non una consulenza fiscale. Prima di incassare qualunque cosa
+dagli store, Daniele ne parla con un commercialista.
+
+### App gratuita: si pubblica senza partita IVA
+
+- Apple come **persona fisica** (99 €/anno) e Google Play con un **account personale** (25 $
+  una tantum) non chiedono la partita IVA.
+- Stato di trader (DSA): con un'app gratuita, senza vendite e senza pubblicità, ci si dichiara
+  **non trader**, quindi indirizzo e telefono di Daniele non diventano pubblici.
+- Le donazioni PayPal e Satispay restano solo sul sito e sulla PWA (punto 3).
+
+### Vendita o acquisti nell'app: cosa cambia
+
+- **L'IVA verso i clienti la gestiscono gli store**: Apple e Google vendono al cliente,
+  incassano, versano l'IVA e girano allo sviluppatore il ricavato tolta la commissione
+  (15% con lo Small Business Program di Apple e la fascia ridotta di Google).
+- **Quel bonifico è un reddito per il fisco italiano.** Una vendita sporadica può rientrare
+  tra i redditi occasionali, da dichiarare senza partita IVA. Un'app in vendita, con acquisti
+  nell'app o abbonamenti, è però un'attività abituale: in quel caso serve la **partita IVA**.
+- **Il "caffè" con acquisto in-app** è comunque una vendita per Apple e Google: vale lo
+  stesso ragionamento.
+- **Con la partita IVA** (regime forfettario): imposta del 5% per i primi 5 anni, poi del 15%,
+  più i contributi INPS (circa un quarto del reddito) e il costo del commercialista
+  (qualche centinaio di euro l'anno).
+- **Stato di trader**: chi incassa è quasi sempre trader, quindi indirizzo, telefono ed email
+  compaiono sulla scheda dell'app. Si può indicare un recapito professionale al posto di
+  quello di casa.
+
+### Licenza AGPL e store
+
+Le condizioni degli store non sono compatibili con l'AGPL, ma chi possiede il codice può
+distribuirlo anche con altre condizioni. Oggi tutti i commit di Frigolo sono di Daniele
+(o fatti per lui), quindi può pubblicare sugli store. Prima di accettare contributi esterni
+serve un accordo con chi contribuisce (CLA) che permetta la distribuzione sugli store, da
+aggiungere a `CONTRIBUTING.md`.
+
+### Raccomandazione
+
+1. Uscire **gratis** su App Store (e poi su Google Play) come persona fisica e "non trader":
+   nessuna partita IVA, nessun commercialista.
+2. Donazioni solo sul sito.
+3. Se l'app cresce e Daniele vuole guadagnarci: prima di attivare vendite o abbonamenti,
+   commercialista e conti alla mano (i ricavi previsti devono coprire INPS e costi fissi).
+   Con i numeri di oggi probabilmente non conviene.
+
 ## Domande aperte per Daniele
 
 1. Procediamo con Capacitor (strada B)?
@@ -219,3 +268,4 @@ Daniele. Niente account creati e niente credenziali inserite da noi.
 3. Donazioni: nasconderle nell'app iOS o fare un "caffè" con acquisto in-app?
 4. Solo iPhone all'inizio, o anche iPad?
 5. Google Play subito dopo iOS, o resta la PWA su Android?
+6. Confermi l'uscita gratuita, come persona fisica "non trader" e senza partita IVA?
